@@ -496,7 +496,7 @@ The cause of these differences is clearest in the lower right panel, where the A
 \toprule
 \multicolumn{2}{c}{\pid} & \multicolumn{2}{c}{\ciampc} \\
 \cmidrule(lr){1-2} \cmidrule(lr){3-4}
-Speed gain & 3.0~s$^{-1}$ & Control horizon & 20 steps \\
+Speed gain & 2.0~s$^{-1}$ & Control horizon & 20 steps \\
 Speed limit & 1.2~m/s & Gear hold & $D_g$ steps \\
 Relay on, off & 0.2, 0.03~m/s & Position weight & 0.2 \\
 Sway PD gains & 0.05, 0.5 & Velocity weight & 0.1 \\
@@ -563,7 +563,7 @@ In calculation time, \pid, the simplest control law, was the fastest and \ciampc
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_field_runs.pdf}
-\caption{Distance to the setpoint in each designated run{\color{red}, with the runs of each controller ordered by the mean wind speed in m/s}. Bars with ticks, lines, and diamonds mark the quartiles with the median, the 5 to 95 percentiles, and the maximum, with ${\color{red}R_{\mathrm{k}}}$ dashed.}
+\caption{Distance to the setpoint in each designated run{\color{red}, with the runs of each controller ordered by the mean wind speed and the range of this speed over the three controllers in m/s}. Bars with ticks, lines, and diamonds mark the quartiles with the median, the 5 to 95 percentiles, and the maximum, with ${\color{red}R_{\mathrm{k}}}$ dashed.}
 \label{fig_field_runs}
 \end{figure}
 
@@ -596,12 +596,12 @@ In calculation time, \pid, the simplest control law, was the fastest and \ciampc
 \toprule
 Metric & \pid & \ciampc & \textbf{\dcris} \\
 \midrule
-RMS distance (m) & 3.52 & 1.85 & \textbf{1.72} \\
-Max distance, mean (m) & 6.05 & 4.21 & \textbf{3.00} \\
-Max distance, largest (m) & 6.31 & 4.56 & \textbf{3.07} \\
-Time outside the circle (\%) & 30.3 & 1.3 & \textbf{0.0} \\
-Calculation time, mean (ms) & 0.5 & 90.6 & \textbf{6.0} \\
-Calculation time, max (ms) & 1.3 & 204.5 & \textbf{15.3} \\
+RMS distance (m) & 3.46 & 1.85 & \textbf{1.81} \\
+Max distance, mean (m) & 6.08 & 4.21 & \textbf{3.09} \\
+Max distance, largest (m) & 6.31 & 4.56 & \textbf{3.15} \\
+Time outside the circle (\%) & 29.6 & 1.3 & \textbf{0.0} \\
+Calculation time, mean (ms) & 0.5 & 90.6 & \textbf{5.7} \\
+Calculation time, max (ms) & 1.3 & 204.5 & \textbf{17.4} \\
 \bottomrule
 \end{tabular}
 \par\vspace{3pt}
