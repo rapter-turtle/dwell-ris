@@ -113,7 +113,7 @@ This section describes the gear shift dwell and the thrust deadzone of the stern
 
 
 
-The dwell filter in the actuation chain enforces a minimum interval between consecutive shift commands. This interval is the dwell, and it cannot be shortened by the controller. With the control period $\Delta t$, the dwell corresponds to $D_g$ control steps. A shift request issued during the dwell is discarded by the filter, and the current gear is held. Therefore, the controller must account for the time at which a shift becomes available, as illustrated in Fig.~\ref{fig_gear}.
+The dwell filter in the actuation chain enforces a minimum interval between consecutive shift commands. This interval is the dwell, and it cannot be shortened by the controller. With the control period $\Delta t$, the dwell corresponds to $D_g$ control steps. A shift request issued during the dwell is discarded by the filter, and the current gear is held. Therefore, the controller must account for the time at which a shift becomes available, as illustrated in Fig.~\ref{fig_gear}. {\color{red}In addition, an accepted shift takes effect only after a dead time of the actuation chain, which corresponds to $D_d$ control steps.}
 
 Once a gear is engaged, the engine runs at least at idle and the propeller delivers a minimum thrust. Therefore, thrust magnitudes between zero in neutral and this minimum cannot be produced, which forms a deadzone around zero thrust. In this study, the engine speed is held at idle, although it could be raised. At idle, an engaged gear already moves the ASV at up to about 1~m/s, which is sufficient for weathervaning within the keep in circle.
 
@@ -370,9 +370,9 @@ AHRS & \makecell[l]{MicroStrain 3DM GX5\\0.02~mg accelerometer resolution\\0.003
 % \end{subequations}
 % where $N$ is the number of data samples, $W$ is the state weight matrix, $\bar{\bm{x}}$ and $\bar{\bm{u}}$ are the state and control input of the experimental data, respectively, $f_d$ is the discretization of \eqref{eq_complete} over the sampling time of the dataset, and $\bm{x}_{\mathrm{init}}$ is the initial state. The identification data, the sequential procedure, and the resulting parameter values are reported in Section~\ref{sec_si_results}.
 % ---- end of kept block ----
-To identify the parameters of \eqref{eq_model} to \eqref{eq_force}, about 30 min of zigzag, circling and random maneuvers were recorded on the ASV in calm conditions. Runs that include both forward and reverse gear were used. The parameters in Table~\ref{tab_si} were estimated by least squares regression of the measured accelerations onto the terms of \eqref{eq_model} to \eqref{eq_force}, separately for each axis.
+To identify the parameters of \eqref{eq_model} to \eqref{eq_force}, about 30 min of zigzag, circling and random maneuvers were recorded on the ASV in calm conditions. Runs that include both forward and reverse gear were used. The parameters in Table~\ref{tab_si} were estimated by least squares regression of the measured accelerations onto the terms of \eqref{eq_model} to \eqref{eq_force}, separately for each axis. {\color{red}The dead time from a shift command to the change in thrust was 1.4~s on average in the recorded shifts, and $D_d$ was set to three control steps.}
 
-With the identified model, about 30 min of additional runs were recorded under winds of up to 6 knots and a tidal current of 0.3~m/s. The disturbance was then obtained in reverse as the force and moment $w$ that \eqref{eq_model} requires to reproduce the measured motion of these runs within the velocity range of weathervaning. Its distribution is shown in Fig.~\ref{fig_si}. The bounds of the disturbance set $\calW$ were set to enclose the residual. Since the forward and reverse thrust coefficients were identified independently together with the hydrodynamic coefficients, the surge residual is biased to one side, so the bounds of $\calW$ are not symmetric in surge.
+With the identified model, about 30 min of additional runs were recorded under winds of up to 6 knots and a tidal current of 0.3~m/s. The disturbance was then obtained in reverse as the force and moment $w$ that \eqref{eq_model} requires to reproduce the measured motion of these runs within the velocity range of weathervaning. Its distribution is shown in Fig.~\ref{fig_si}. {\color{red}The bounds of the disturbance set $\calW$ were set to 0.9 times the 99th percentile of the residual on each side.} Since the forward and reverse thrust coefficients were identified independently together with the hydrodynamic coefficients, the surge residual is biased to one side, so the bounds of $\calW$ are not symmetric in surge.
 
 \begin{figure}[!t]
 \centering
@@ -406,7 +406,7 @@ $l_d$ & $3.0$~m &  &  \\
 
 \subsection{Training and Certification of \dcris}\label{sec_train}
 
-\dcris was trained by the procedure of Section~\ref{sec_method} on the model of Section~\ref{sec_model} with the parameters of Table~\ref{tab_si}, the disturbance set $\calW$ of Section~\ref{sec_si_results}, and the settings of Table~\ref{tab_params}, and the simulations use the same model and $\calW$.
+\dcris was trained by the procedure of Section~\ref{sec_method} on the model of Section~\ref{sec_model} with the parameters of Table~\ref{tab_si}{\color{red} and the dead time $D_d$}, the disturbance set $\calW$ of Section~\ref{sec_si_results}, and the settings of Table~\ref{tab_params}, and the simulations use the same model and $\calW$.
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.12}
@@ -421,9 +421,9 @@ Parameter & Value \\
 \midrule
 Control period $\Delta t$, integration & 0.5 s, RK4 with 10 substeps \\
 Keep in radius ${\color{red}R_{\mathrm{k}}}$, value floor $h_{\mathrm{floor}}$ & 4 m, 2 m \\
-Disturbance bounds $(\underline{w}, \bar{w})$ & $w_X \in [-19.1, 87.9]$~N,\newline $|w_Y| \le 38.2$~N, $|w_N| \le 131.1$~N\,m \\
+Disturbance bounds $(\underline{w}, \bar{w})$ & {\color{red}$w_X \in [-17.2, 79.1]$~N,}\newline {\color{red}$|w_Y| \le 34.4$~N, $|w_N| \le 118.0$~N\,m} \\
 Steering limits $(\delta_{\max}, \dot{\delta}_{\max})$ & $25^\circ$, $10^\circ$/s \\
-Gear dwell $D_g$, unroll horizon $n$ & 6 steps, 16 steps \\
+Gear dwell $D_g$, {\color{red}dead time $D_d$,} unroll horizon $n$ & 6, {\color{red}3,} 16 steps \\
 Parallel simulators $N$, buffer & 1024, $150N$ states \\
 Hidden layers of critics, policies & $3 \times 256$, $3 \times 128$ \\
 Learning rates of critics, protagonist, adversary & $5{\times}10^{-4}$, $1{\times}10^{-4}$, $1.5{\times}10^{-4}$ \\
@@ -496,12 +496,12 @@ The cause of these differences is clearest in the lower right panel, where the A
 \toprule
 \multicolumn{2}{c}{\pid} & \multicolumn{2}{c}{\ciampc} \\
 \cmidrule(lr){1-2} \cmidrule(lr){3-4}
-Speed gain & 0.595~s$^{-1}$ & Control horizon & 12 steps \\
-Speed limit & 0.80~m/s & Gear hold & $D_g$ steps \\
-Relay on, off & 0.09, 0.03~m/s & Position weight & 0.5 \\
-Sway PD gains & 0.053, 1.56 & Velocity weight & 0.2 \\
-Heading PD gains & 0.473, 1.43 & Input weight & 0.2 \\
-Heading limit & 45$^\circ$ & Slack weight & $5\times10^{3}$ \\
+Speed gain & 3.0~s$^{-1}$ & Control horizon & 20 steps \\
+Speed limit & 1.2~m/s & Gear hold & $D_g$ steps \\
+Relay on, off & 0.2, 0.03~m/s & Position weight & 0.2 \\
+Sway PD gains & 0.05, 0.5 & Velocity weight & 0.1 \\
+Heading PD gains & 0.5, 1.5 & Input weight & 1 \\
+Heading limit & 40$^\circ$ & Slack weight & 10 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -552,7 +552,7 @@ As summarized in Fig.~\ref{fig_sim_traj} and Table~\ref{tab_sim}, \dcris kept th
 
 \subsection{Experimental Results}\label{sec_exp}
 
-To validate \dcris under real sea conditions against \pid and \ciampc, the experiments were conducted off Jeongok Port, Hwaseong, Republic of Korea, in the sea area shown in Fig.~\ref{fig_site}. The trials were run on several days in the same sea area under similar conditions, with a wind speed of 5 to 6 knots on every trial day and a tidal current of 0.1 to 0.3~m/s. At engagement, each controller captured the current position of the ASV as the setpoint, and the keep in radius was set to ${\color{red}R_{\mathrm{k}}} = 4$~m for all controllers. Each controller is evaluated over three designated runs, which last 5~min each. \dcris ran the safety policy of Section~\ref{sec_method} with the networks trained in simulation without any field retraining, and the heading was left free for all controllers.
+To validate \dcris under real sea conditions against \pid and \ciampc, the experiments were conducted off Jeongok Port, Hwaseong, Republic of Korea, in the sea area shown in Fig.~\ref{fig_site}. {\color{red}All trials were run on a single day, and the controllers were alternated within one and a half hours under a mean wind speed of 4 to 6 knots from the south to southeast, measured onboard.} At engagement, each controller captured the current position of the ASV as the setpoint, and the keep in radius was set to ${\color{red}R_{\mathrm{k}}} = 4$~m for all controllers. Each controller is evaluated over three designated runs, which last 5~min each. \dcris ran the safety policy of Section~\ref{sec_method} with the networks trained in simulation without any field retraining, and the heading was left free for all controllers.
 
 
 Over all designated runs in Table~\ref{tab_field} and Fig.~\ref{fig_field_runs}, \dcris never left the circle and achieved the smallest RMS distance and the smallest mean and largest maximum distance, with a similar distance distribution in every run. As in simulation, \pid and \ciampc stayed around the setpoint without diverging but left the circle in some runs. \pid went the farthest, as it has no keep in constraint, whereas \ciampc, which imposes the constraint, spent less time outside and went less far than \pid.
@@ -563,14 +563,14 @@ In calculation time, \pid, the simplest control law, was the fastest and \ciampc
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_field_runs.pdf}
-\caption{Distance to the setpoint in each designated run. Bars with ticks, lines, and diamonds mark the quartiles with the median, the 5 to 95 percentiles, and the maximum, with ${\color{red}R_{\mathrm{k}}}$ dashed.}
+\caption{Distance to the setpoint in each designated run{\color{red}, with the runs of each controller ordered by the mean wind speed in m/s}. Bars with ticks, lines, and diamonds mark the quartiles with the median, the 5 to 95 percentiles, and the maximum, with ${\color{red}R_{\mathrm{k}}}$ dashed.}
 \label{fig_field_runs}
 \end{figure}
 
 \begin{figure*}[!t]
 \centering
 \IfFileExists{figures/fig_field_compare.pdf}{\includegraphics[width=\textwidth]{figures/fig_field_compare.pdf}}{\figph{Fig. 8 placeholder. Field comparison of the three controllers.}{4cm}}
-\caption{Field comparison of the three controllers over 200~s of one designated run each, with (a) to (c) trajectories, (d) distance to the setpoint, (e) safety value of \dcris, and (f) gear.}
+\caption{Field comparison of the three controllers over 200~s of one designated run each, with (a) to (c) trajectories {\color{red}and the mean wind}, (d) distance to the setpoint, (e) safety value of \dcris, and (f) gear.}
 \label{fig_field_compare}
 \end{figure*}
 
@@ -591,21 +591,22 @@ In calculation time, \pid, the simplest control law, was the fastest and \ciampc
 \label{tab_field}
 \centering
 \footnotesize
+\color{red}
 \begin{tabular}{lccc}
 \toprule
 Metric & \pid & \ciampc & \textbf{\dcris} \\
 \midrule
-RMS distance (m) & 2.89 & 2.44 & \textbf{2.00} \\
-Max distance, mean (m) & 4.92 & 4.38 & \textbf{3.70} \\
-Max distance, largest (m) & 5.66 & 4.76 & \textbf{3.87} \\
-Time outside the circle (\%) & 12.5 & 5.4 & \textbf{0.0} \\
-Calculation time, mean (ms) & 0.4 & 58.6 & \textbf{33.5} \\
-Calculation time, max (ms) & 0.8 & 152.0 & \textbf{59.6} \\
+RMS distance (m) & 3.52 & 1.85 & \textbf{1.72} \\
+Max distance, mean (m) & 6.05 & 4.21 & \textbf{3.00} \\
+Max distance, largest (m) & 6.31 & 4.56 & \textbf{3.07} \\
+Time outside the circle (\%) & 30.3 & 1.3 & \textbf{0.0} \\
+Calculation time, mean (ms) & 0.5 & 90.6 & \textbf{6.0} \\
+Calculation time, max (ms) & 1.3 & 204.5 & \textbf{15.3} \\
 \bottomrule
 \end{tabular}
 \par\vspace{3pt}
 \begin{minipage}{\columnwidth}\scriptsize\raggedright
-All statistics are time weighted over the designated runs, with ${\color{red}R_{\mathrm{k}}} = 4$~m. The maximum distance of each run is counted after the state first entered the certified set, with $\hat V_h \ge 0$ for \dcris, while \pid and \ciampc have no certified value and are counted from the start.
+All statistics are time weighted over the designated runs, with $R_{\mathrm{k}} = 4$~m.
 \end{minipage}
 \end{table}
 
