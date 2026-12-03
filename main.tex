@@ -563,7 +563,7 @@ In calculation time, \pid, the simplest control law, was the fastest and \ciampc
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_field_runs.pdf}
-\caption{Distance to the setpoint in each designated run. Bars with ticks, lines, and diamonds mark the quartiles with the median, the 5 to 95 percentiles, and the maximum, with ${\color{red}R_{\mathrm{k}}}$ dashed. {\color{red}Runs 1 and 2 of every controller were under a mean wind speed of 2.9 to 3.2~m/s and Run 3 under 2.1 to 2.4~m/s.}}
+\caption{Distance to the setpoint in each designated run. Bars with ticks, lines, and diamonds mark the quartiles with the median, the 5 to 95 percentiles, and the maximum, with ${\color{red}R_{\mathrm{k}}}$ dashed. {\color{red}Runs 1 and 2 of every controller were under a mean wind speed of 2.9 to 3.2~m/s and Run 3 under 2.0 to 2.4~m/s.}}
 \label{fig_field_runs}
 \end{figure}
 
@@ -596,11 +596,11 @@ In calculation time, \pid, the simplest control law, was the fastest and \ciampc
 \toprule
 Metric & \pid & \ciampc & \textbf{\dcris} \\
 \midrule
-RMS distance (m) & 3.46 & 1.85 & \textbf{1.81} \\
-Max distance, mean (m) & 6.08 & 4.21 & \textbf{3.09} \\
+RMS distance (m) & 3.46 & 1.85 & \textbf{1.75} \\
+Max distance, mean (m) & 6.08 & 4.21 & \textbf{3.03} \\
 Max distance, largest (m) & 6.31 & 4.56 & \textbf{3.15} \\
 Time outside the circle (\%) & 29.6 & 1.3 & \textbf{0.0} \\
-Calculation time, mean (ms) & 0.5 & 90.6 & \textbf{5.7} \\
+Calculation time, mean (ms) & 0.5 & 90.6 & \textbf{6.0} \\
 Calculation time, max (ms) & 1.3 & 204.5 & \textbf{17.4} \\
 \bottomrule
 \end{tabular}
