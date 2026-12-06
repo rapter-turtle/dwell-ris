@@ -229,7 +229,7 @@ This section presents the learning of the dwell constrained safety value and the
 
 The safety value is learned by an adversarial actor critic scheme that follows reachability constrained reinforcement learning \cite{yu2022} and its disturbed extension \cite{li2023cdc}. Neural network critics are regressed onto bootstrapped targets, while a protagonist maximizes and an adversary minimizes the critic.
 
-Instead of a one step backup of \eqref{eq_bellman}, the critic target unrolls the simulator over $n \ge D_g$ steps, with \eqref{eq_legal} enforced at every step so that the gear follows the same lock and hold rules as the plant. With a one step backup, the minimum of $h$ over a lock reaches the state where the lock begins only through the learned values at the intermediate locked states, so their approximation errors accumulate, and an overestimate certifies an unsafe locked state as safe. This occurred in preliminary training for locked states near the boundary of the constraint set $\{h \ge 0\}$. The unroll contains the entire lock that the first action can start, so $h$ over the lock is computed from the simulated states and the learned value is evaluated only at the end.
+Instead of a one step backup of \eqref{eq_bellman}, the critic target unrolls the simulator over $n \ge D_g$ steps, with \eqref{eq_legal} enforced at every step so that the gear follows the same lock and hold rules as the plant. {\color{red}With a one step backup, the minimum of $h$ over a lock reaches the state where the lock begins only through the learned values at the intermediate locked states, so their approximation errors accumulate over the lock. An overestimate certifies an unsafe locked state as safe, whereas an underestimate shrinks the certified set until it vanishes under a strong disturbance, as shown in Section~\ref{sec_train}.} The unroll contains the entire lock that the first action can start, so $h$ over the lock is computed from the simulated states and the learned value is evaluated only at the end.
 
 The value is computed by repeatedly applying an update of the form \eqref{eq_bellman}, which is not guaranteed to converge to a unique solution without a discount. A discount $\gamma_h \in (0,1)$ is therefore introduced \cite{fisac2019}, as extended to the disturbed game in \cite{li2023cdc}, which guarantees this convergence. For a bounded function $U \colon \Xi \to \mathbb{R}$, the discounted one step operator $\calT_h$, which maps $U$ to its one step update, is defined as
 \begin{equation}
@@ -292,7 +292,7 @@ and the adversary minimizes $\min_i Q_{h,i}$ at the action $(\pi_h(\xi), g^\star
 \end{figure*}
 
 \subsubsection{Training Schedule and Coverage}
-The disturbance is ramped up from a reduced box to $\calW$ through the scale $\kappa$ of Algorithm~\ref{alg_ris}. The adversary and the protagonist are trained alternately until the certified fraction converges, then the adversary alone, and then the critics alone. Finally, the critics alone are trained once more with a smaller learning rate and more parallel simulators, which reduces the noise in the learned value before the audit. The discount is fixed close to one at its value in Table~\ref{tab_params}, since a lower discount weights later margins less, so a state whose trajectory leaves the disk only late and slightly could still be certified as safe. Every update samples $N$ augmented states over $\Xi$, including the gear, the timer, and states within a lock, adds them to a buffer of recent states, and trains on a batch resampled from the buffer, so that hard states near the boundary are revisited.
+{\color{red}The bound of the disturbance is raised through the scale $\kappa$ of Algorithm~\ref{alg_ris} in levels, from 0.2 of $\calW$ in steps of 0.2 up to 0.6 and of 0.1 up to $\calW$, and each level starts from the networks of the previous one. Within a level, $\kappa$ is ramped to the level, the protagonist and the adversary are trained alternately in blocks, then the adversary alone, and then the critics alone with both policies frozen. The first three levels end once the certified fraction settles, and every later level runs a fixed number of updates without a stopping rule or a rollback.} The discount is fixed close to one at its value in Table~\ref{tab_params} {\color{red}after an initial rise within the first level}, since a lower discount weights later margins less, so a state whose trajectory leaves the disk only late and slightly could still be certified as safe. Every update samples $N$ augmented states over $\Xi$, including the gear, the timer, and states within a lock, adds them to a buffer of recent states, and trains on a batch resampled from the buffer, so that hard states near the boundary are revisited.
 
 \begin{algorithm}[!t]
 \caption{Adversarial Learning of the Dwell Constrained Safety Value}
@@ -428,7 +428,8 @@ Parallel simulators $N$, buffer & 1024, $150N$ states \\
 Hidden layers of critics, policies & $3 \times 256$, $3 \times 128$ \\
 Learning rates of critics, protagonist, adversary & $5{\times}10^{-4}$, $1{\times}10^{-4}$, $1.5{\times}10^{-4}$ \\
 Soft update $\rho$, discount $\gamma_h$ & 0.005, 0.999 \\
-Final critic training & 8000 updates, $N = 2048$, critic learning rate $2.5{\times}10^{-4}$ \\
+{\color{red}Adversary alone, critics alone at each level} & {\color{red}3000 updates, 5000 updates} \\
+{\color{red}Updates per level from 0.7 of $\calW$} & {\color{red}104000} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -436,6 +437,15 @@ Final critic training & 8000 updates, $N = 2048$, critic learning rate $2.5{\tim
 As a reference, the dwell unaware \risnd is trained in the same way on the plant without the dwell.
 
 To audit the learned certificate, 512 certified states were rolled out for 300 s, which matches the simulation runs and the field runs of \dcris, under the safety policy against the worst of the learned adversary, a disturbance that pushes the ASV radially outward at the bounds of $\calW$, and a random disturbance in $\calW$, and the realized minimum margin $\min_k h(\xi_k)$ was recorded. The certified fraction is the share of the state space occupied by the learned RIS $\{\xi \mid \hat V_h(\xi) \ge \tau\}$, estimated from states drawn uniformly around the setpoint. The hit rate and the false safety rate are the fractions of the certified states that stay inside and that leave the disk. As summarized in Table~\ref{tab_audit}, \dcris certifies 15.6 percent of the state space at $\tau = 0$ with a hit rate of 99.8 percent and a false safety rate of 0.2 percent, so the certificate is accepted. The certificate of \risnd was audited in the same way on the plant without the dwell.
+
+{\color{red}To examine the contribution of the unrolled target, the training was repeated with the same schedule and seeds and with the unroll horizon reduced to one step, so that the dwell enters the target only through the legal gear set in the bootstrapped value. At the low disturbance levels, both targets kept certified sets of similar size, and both certificates passed the audit. In the representative runs of Fig.~\ref{fig_train}, the one step set shrank steadily at an intermediate level under a fixed disturbance bound and vanished as its learned value kept decreasing, whereas the unrolled set settled at every level and remained nonempty up to the full $\calW$. The one step set kept a high hit rate while it existed, so it failed by underestimation and not by false safety, indicating that the unrolled target enables the certificate to be learned up to the full disturbance set.}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_train.pdf}
+\caption{{\color{red}Training of \dcris with the unrolled target ($n = 16$) and with a one step backup ($n = 1$) in representative runs, shown as the share of a square around the setpoint certified at rest in $\gN$. The numbers on top give the disturbance bound of each level as a fraction of $\calW$, and the shaded intervals are the adversary alone and critic alone phases.}}
+\label{fig_train}
+\end{figure}
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.15}
