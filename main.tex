@@ -434,12 +434,12 @@ Soft update $\rho$, discount $\gamma_h$ & 0.005, 0.999 \\
 \end{tabular}
 \end{table}
 
-{\color{red}The unroll horizon $n$ of Table~\ref{tab_params} was selected beforehand by comparison with a one step target under the same schedule and seeds. At low levels, both targets kept certified sets of similar size and passed the audit described below. In the representative runs of Fig.~\ref{fig_train}, the one step set shrank and vanished at an intermediate level under a fixed bound, whereas the unrolled set settled at every level and remained nonempty up to the full $\calW$. The one step set kept a high hit rate while it existed, so it failed by underestimation and not by false safety. The unrolled target, which enables the certificate to be learned up to the full $\calW$, was therefore adopted for \dcris, and the dwell unaware \risnd was trained in the same way on the plant without the dwell as a reference.}
+{\color{red}The unroll horizon $n$ of Table~\ref{tab_params} was selected beforehand by comparison with a one step target under the same schedule and seed. At low levels, both targets kept certified sets of similar size. In Fig.~\ref{fig_train}, the one step set shrank and vanished at an intermediate level under a fixed bound, whereas the unrolled set settled at every level and remained nonempty up to the full $\calW$. The one step set kept a high hit rate while it existed, so it failed by underestimation and not by false safety. The unrolled target, which enables the certificate to be learned up to the full $\calW$, was therefore adopted for \dcris, and the dwell unaware \risnd was trained in the same way on the plant without the dwell as a reference.}
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_train.pdf}
-\caption{{\color{red}Certified area during training with the unrolled ($n = 16$) and one step ($n = 1$) targets. Top numbers are disturbance levels as fractions of $\calW$, and shading marks the final phases.}}
+\caption{{\color{red}Certified area during training with the unrolled ($n = 16$) and one step ($n = 1$) targets, and the hit rate of a 105~s audit after each level, with crosses for an empty set. Top numbers are levels as fractions of $\calW$, and shading marks the final phases.}}
 \label{fig_train}
 \end{figure}
 
@@ -626,7 +626,7 @@ All statistics are time weighted over the designated runs, with $R_{\mathrm{k}} 
 
 \section{Conclusion}\label{sec_conclusion}
 
-This article presented a dwell constrained RIS framework for safe weathervaning control of an internal combustion sterndrive ASV. Since the dwell restricts only the control player, the safe set {\color{red}does not grow with} the remaining lock time. With the gear state and remaining lock time augmented to the state, the safety value was learned by adversarial reinforcement learning with legality masking and a target unrolled over the dwell, and the learned safety policy ran onboard. Simulations and full scale field experiments validated the proposed framework, which kept the ASV inside the keep in circle at sea, closer to the setpoint than the baseline controllers. Future work will quantify the approximation error of the neural representation and extend the field validation beyond a single dwell channel.
+This article presented a dwell constrained RIS framework for safe weathervaning control of an internal combustion sterndrive ASV. {\color{red}With the gear and its remaining lock time augmented to the state, the safety value was learned by adversarial reinforcement learning with legality masking and a target unrolled over the dwell, which enabled learning the certificate up to the full disturbance set. In simulations and full scale field experiments, the proposed framework kept the ASV inside the keep in circle with the smallest distances to the setpoint and ran onboard in real time, whereas the baseline controllers left the circle. Future work will quantify the approximation error of the neural representation.}
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
