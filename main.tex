@@ -434,7 +434,7 @@ Soft update $\rho$, discount $\gamma_h$ & 0.005, 0.999 \\
 \end{tabular}
 \end{table}
 
-{\color{red}To examine the contribution of the unrolled target, training was repeated with the same schedule and seeds at an unroll horizon of one step. At low levels, both targets kept certified sets of similar size and passed the audit. In the representative runs of Fig.~\ref{fig_train}, the one step set shrank and vanished at an intermediate level under a fixed bound, whereas the unrolled set settled at every level and remained nonempty up to the full $\calW$. The one step set kept a high hit rate while it existed, so it failed by underestimation and not by false safety, indicating that the unrolled target enables learning up to the full disturbance set.}
+{\color{red}The unroll horizon $n$ of Table~\ref{tab_params} was selected beforehand by comparison with a one step target under the same schedule and seeds. At low levels, both targets kept certified sets of similar size and passed the audit described below. In the representative runs of Fig.~\ref{fig_train}, the one step set shrank and vanished at an intermediate level under a fixed bound, whereas the unrolled set settled at every level and remained nonempty up to the full $\calW$. The one step set kept a high hit rate while it existed, so it failed by underestimation and not by false safety. The unrolled target, which enables the certificate to be learned up to the full $\calW$, was therefore adopted for \dcris, and the dwell unaware \risnd was trained in the same way on the plant without the dwell as a reference.}
 
 \begin{figure}[!t]
 \centering
@@ -442,8 +442,6 @@ Soft update $\rho$, discount $\gamma_h$ & 0.005, 0.999 \\
 \caption{{\color{red}Certified area during training with the unrolled ($n = 16$) and one step ($n = 1$) targets. Top numbers are disturbance levels as fractions of $\calW$, and shading marks the final phases.}}
 \label{fig_train}
 \end{figure}
-
-As a reference, the dwell unaware \risnd is trained in the same way on the plant without the dwell.
 
 To audit the learned certificate, 512 certified states were rolled out for 300 s, which matches the simulation runs and the field runs of \dcris, under the safety policy against the worst of the learned adversary, a disturbance that pushes the ASV radially outward at the bounds of $\calW$, and a random disturbance in $\calW$, and the realized minimum margin $\min_k h(\xi_k)$ was recorded. The certified fraction is the share of the state space occupied by the learned RIS $\{\xi \mid \hat V_h(\xi) \ge \tau\}$, estimated from states drawn uniformly around the setpoint. The hit rate and the false safety rate are the fractions of the certified states that stay inside and that leave the disk. As summarized in Table~\ref{tab_audit}, \dcris certifies 15.6 percent of the state space at $\tau = 0$ with a hit rate of 99.8 percent and a false safety rate of 0.2 percent, so the certificate is accepted. The certificate of \risnd was audited in the same way on the plant without the dwell.
 
