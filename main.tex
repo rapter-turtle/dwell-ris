@@ -292,7 +292,7 @@ and the adversary minimizes $\min_i Q_{h,i}$ at the action $(\pi_h(\xi), g^\star
 \end{figure*}
 
 \subsubsection{Training Schedule and Coverage}
-The bound of the disturbance is raised through the scale $\kappa$ of Algorithm~\ref{alg_ris} in levels, from 0.2 of $\calW$ in steps of 0.2 up to 0.6 and of 0.1 up to $\calW$, and each level starts from the networks of the previous one. Within a level, $\kappa$ is ramped to the level, the protagonist and the adversary are trained alternately in blocks, then the adversary alone, and then the critics alone with both policies frozen. Every level is trained until the {\color{red}size of the RIS} settles, which the later levels reach within the fixed number of updates in Table~\ref{tab_params}. The discount is fixed close to one at its value in Table~\ref{tab_params} after an initial rise within the first level, since a lower discount weights later margins less, so a state whose trajectory leaves the disk only late and slightly could still be {\color{red}classified} as safe. Every update samples $N$ augmented states over $\Xi$, including the gear, the timer, and states within a lock, adds them to a buffer of recent states, and trains on a batch resampled from the buffer, so that hard states near the boundary are revisited.
+The bound of the disturbance is raised through the scale $\kappa$ of Algorithm~\ref{alg_ris} in levels, from 0.2 of $\calW$ in steps of 0.2 up to 0.6 and of 0.1 up to $\calW$, and each level starts from the networks of the previous one. Within a level, $\kappa$ is ramped to the level, the protagonist and the adversary are trained alternately in blocks, then the adversary alone, and then the critics alone with both policies frozen. Every level is trained until the {\color{red}size of the RIS} settles, which the later levels reach within the fixed number of updates in Table~\ref{tab_params}. The discount is fixed close to one at its value in Table~\ref{tab_params} after an initial rise within the first level, since a lower discount weights later margins less, so a state whose trajectory leaves the disk only late and slightly could still be {\color{red}classified} as safe. Every update samples $B$ augmented states over $\Xi$, including the gear, the timer, and states within a lock, adds them to a buffer of recent states, and trains on a batch resampled from the buffer, so that hard states near the boundary are revisited.
 
 \begin{algorithm}[!t]
 \caption{Adversarial Learning of the Dwell Constrained Safety Value}
@@ -300,9 +300,9 @@ The bound of the disturbance is raised through the scale $\kappa$ of Algorithm~\
 \begin{algorithmic}[1]
 \STATE Initialize critics $Q_{h,1}, Q_{h,2}$, targets $\bar{Q}_{h,1}, \bar{Q}_{h,2}$, protagonist $\pi_h$, and adversary $\mu$, and set the disturbance scale $\kappa$ below one
 \FOR{each update}
-\STATE Sample $N$ augmented states over $\Xi$, including $g$ and $\tau_g$, add them to the buffer, and restore the $N$ parallel simulators to a batch resampled from the buffer
+\STATE Sample $B$ augmented states over $\Xi$, including $g$ and $\tau_g$, add them to the buffer, and restore the $B$ parallel simulators to a batch resampled from the buffer
 \STATE At each sampled state, choose a random legal committed gear and perturb the steering command and the disturbance $\kappa\,\mu(\xi)$ by exploration noise
-\STATE Unroll each simulator for $n$ steps, with the committed gear at the first step and the greedy legal gear \eqref{eq_gear} at every later step
+\STATE Unroll each simulator for $n$ steps, with the committed gear at the first step and the greedy legal gear \eqref{eq_gear} and the disturbance $\kappa\,\mu(\xi)$ at every later step
 \STATE Form $y$ by the backward fold \eqref{eq_target} with clipping
 \STATE Update $Q_{h,1}, Q_{h,2}$ by regression onto $y$
 \STATE Update either $\pi_h$ by ascending or $\mu$ by descending \eqref{eq_actor}, in alternating blocks with the other frozen
@@ -314,7 +314,7 @@ The bound of the disturbance is raised through the scale $\kappa$ of Algorithm~\
 \end{algorithm}
 
 \subsubsection{{\color{red}Learned RIS}}
-After training, the {\color{red}safety value is approximated by} $\hat V_h(\xi) = q(\xi, (\pi_h(\xi), g^\star(\xi)))${\color{red}, and its zero superlevel set} is $\hat{\calS} = \{\xi \mid \hat V_h(\xi) \ge 0\}$. As in other {\color{red}learning based} reachability methods, the approximation error of the networks is not bounded, the adversary may be weaker than the worst case disturbance, and the discounted fixed point is optimistic relative to \eqref{eq_value} for $\gamma_h < 1$ \cite{akametalu2024minimum}. {\color{red}The learned RIS is therefore taken as} the level set $\hat{\calS}_\tau = \{\xi \mid \hat V_h(\xi) \ge \tau\}$ with a margin $\tau \ge 0$ checked by the Monte Carlo audit of Section~\ref{sec_train}, which gives a hit rate of 99.8 percent already at $\tau = 0$.
+After training, the {\color{red}safety value is approximated by} $\hat V_h(\xi) = q(\xi, (\pi_h(\xi), g^\star(\xi)))${\color{red}, and its zero superlevel set} is $\hat{\calS} = \{\xi \mid \hat V_h(\xi) \ge 0\}$. As in other {\color{red}learning based} reachability methods, the approximation error of the networks is not bounded, the adversary may be weaker than the worst case disturbance, and the discounted fixed point is optimistic relative to \eqref{eq_value} for $\gamma_h < 1$ \cite{akametalu2024minimum}. {\color{red}The learned RIS is therefore taken as} $\hat{\calS}$ and is checked by the Monte Carlo audit of Section~\ref{sec_train}, which gives a hit rate of 99.8 percent.
 
 \subsubsection{Onboard Safety Controller}
 
@@ -424,7 +424,7 @@ Keep in radius $R_{\mathrm{k}}$, value floor $h_{\mathrm{floor}}$ & 4 m, 2 m \\
 Disturbance bounds $(\underline{w}, \bar{w})$ & $w_X \in [-19.1, 87.9]$~N,\newline $|w_Y| \le 38.2$~N, $|w_N| \le 131.1$~N\,m \\
 Steering limits $(\delta_{\max}, \dot{\delta}_{\max})$ & $25^\circ$, $10^\circ$/s \\
 Gear dwell $D_g$, unroll horizon $n$ & 6 steps, 16 steps \\
-Parallel simulators $N$, buffer & 1024, $150N$ states \\
+Parallel simulators $B$, buffer & 1024, $150B$ states \\
 Hidden layers of critics, policies & $3 \times 256$, $3 \times 128$ \\
 Learning rates of critics, $\pi_h$, $\mu$ & $5{\times}10^{-4}$, $1{\times}10^{-4}$, $1.5{\times}10^{-4}$ \\
 Soft update $\rho$, discount $\gamma_h$ & 0.005, 0.999 \\
@@ -443,11 +443,11 @@ The unroll horizon $n$ of Table~\ref{tab_params} was selected beforehand by comp
 \label{fig_train}
 \end{figure}
 
-To audit the {\color{red}RIS}, 512 {\color{red}of its states} were rolled out for 300 s, which matches the simulation runs and the field runs of \dcris, under the safety policy against the worst of the learned adversary, a disturbance that pushes the ASV radially outward at the bounds of $\calW$, and a random disturbance in $\calW$, and the realized minimum margin $\min_k h(\xi_k)$ was recorded. The {\color{red}set fraction} is the share of the state space occupied by {\color{red}$\hat{\calS}_\tau$}, estimated from states drawn uniformly around the setpoint. The hit rate and the false safety rate are the fractions of the {\color{red}rolled out states} that stay inside and that leave the disk. As summarized in Table~\ref{tab_audit}, {\color{red}the RIS of \dcris includes} 15.6 percent of the state space at $\tau = 0$ with a hit rate of 99.8 percent and a false safety rate of 0.2 percent. {\color{red}The set} of \risnd was audited in the same way on the plant without the dwell.
+To audit the {\color{red}RIS}, 512 {\color{red}of its states} were rolled out for 300 s, which matches the simulation runs and the field runs of \dcris, under the safety policy against the worst of the learned adversary, a disturbance that pushes the ASV radially outward at the bounds of $\calW$, and a random disturbance in $\calW$, and the realized minimum margin $\min_k h(\xi_k)$ was recorded. The {\color{red}set fraction} is the share of the state space occupied by {\color{red}$\hat{\calS}$}, estimated from states drawn uniformly around the setpoint. The hit rate and the false safety rate are the fractions of the {\color{red}rolled out states} that stay inside and that leave the disk. As summarized in Table~\ref{tab_audit}, {\color{red}the RIS of \dcris includes} 15.6 percent of the state space with a hit rate of 99.8 percent and a false safety rate of 0.2 percent. {\color{red}The set} of \risnd was audited in the same way on the plant without the dwell.
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.15}
-\caption{{\color{red}Monte Carlo Audit} at $\tau = 0$}
+\caption{{\color{red}Monte Carlo Audit}}
 \label{tab_audit}
 \centering
 \footnotesize
@@ -488,7 +488,7 @@ The cause of these differences is clearest in the lower right panel, where the A
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_sim_traj.pdf}
-\caption{Simulated trajectories with the keep in circle dashed. Each panel shows ten of the 60 runs, with the exits in the same share as over all runs, farthest first, and the safe runs closest to the boundary. Dots and crosses mark starts and first exits.}
+\caption{Simulated trajectories with the keep in circle dashed. Each panel shows the first ten of the 60 runs, two with each profile. Dots and crosses mark starts and first exits.}
 \label{fig_sim_traj}
 \end{figure}
 
