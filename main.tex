@@ -434,12 +434,12 @@ Soft update $\rho$, discount $\gamma_h$ & 0.005, 0.999 \\
 \end{tabular}
 \end{table}
 
-{\color{red}The unroll horizon $n$ of Table~\ref{tab_params} was selected beforehand by comparison with a one step target under the same schedule and seed. At low levels, both targets kept certified sets of similar size. In Fig.~\ref{fig_train}, the one step set shrank and vanished at an intermediate level under a fixed bound, whereas the unrolled set settled at every level and remained nonempty up to the full $\calW$. The one step set kept a high hit rate while it existed, so it failed by underestimation and not by false safety. The unrolled target, which enables the certificate to be learned up to the full $\calW$, was therefore adopted for \dcris, and the dwell unaware \risnd was trained in the same way on the plant without the dwell as a reference.}
+{\color{red}The unroll horizon $n$ of Table~\ref{tab_params} was selected beforehand by comparison with a one step target under the same schedule and seed. At low levels, both targets kept certified sets of similar size. In Fig.~\ref{fig_train}, the one step set shrank and vanished at an intermediate level under a fixed bound, whereas the unrolled set settled at every level and remained nonempty up to the full $\calW$. The unrolled target, which enables the certificate to be learned up to the full $\calW$, was therefore adopted for \dcris, and the dwell unaware \risnd was trained in the same way on the plant without the dwell as a reference.}
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_train.pdf}
-\caption{{\color{red}Certified area during training with the unrolled ($n = 16$) and one step ($n = 1$) targets, and the hit rate of a 105~s audit after each level, with crosses for an empty set. Top numbers are levels as fractions of $\calW$, and shading marks the final phases.}}
+\caption{{\color{red}Certified area during training with the unrolled ($n = 16$) and one step ($n = 1$) targets. Top numbers are disturbance levels as fractions of $\calW$, and shading marks the final phases.}}
 \label{fig_train}
 \end{figure}
 
