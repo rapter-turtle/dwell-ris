@@ -456,7 +456,7 @@ To audit the {\color{red}RIS}, 512 {\color{red}of its states} were rolled out fo
 \toprule
 Metric & \risnd & \textbf{\dcris} \\
 \midrule
-{\color{red}Set fraction} (\%) & 44.8$^{*}$ & 15.6 \\
+\textcolor{red}{Set fraction} (\%) & 44.8$^{*}$ & 15.6 \\
 Hit rate (\%) & 100$^{*}$ & 99.8 \\
 False safety rate (\%) & 0.0$^{*}$ & 0.2 \\
 \bottomrule
@@ -471,7 +471,7 @@ False safety rate (\%) & 0.0$^{*}$ & 0.2 \\
 \label{fig_sim_set}
 \end{figure}
 
-{\color{red}The set of \risnd includes} 44.8 percent of the state space against 15.6 percent for \dcris, because it treats a shift as immediate and {\color{red}thus includes} states that need an immediate reversal. In Fig.~\ref{fig_sim_set}, its dashed curve encloses most of the disk in every panel, while the \dcris sets are smaller and narrower across the heading. These sets also depend on the dwell. The dark dwell locked set, taken just after a shift while the dwell holds the gear, lies inside the light set with the dwell released. A locked gear pushes the ASV in one direction only, so in the upper row the dark set lies ahead of the setpoint in $\gR$, which pushes the ASV backward, and behind it in $\gF$, which pushes it forward.
+\textcolor{red}{The set of \risnd includes} 44.8 percent of the state space against 15.6 percent for \dcris, because it treats a shift as immediate and {\color{red}thus includes} states that need an immediate reversal. In Fig.~\ref{fig_sim_set}, its dashed curve encloses most of the disk in every panel, while the \dcris sets are smaller and narrower across the heading. These sets also depend on the dwell. The dark dwell locked set, taken just after a shift while the dwell holds the gear, lies inside the light set with the dwell released. A locked gear pushes the ASV in one direction only, so in the upper row the dark set lies ahead of the setpoint in $\gR$, which pushes the ASV backward, and behind it in $\gF$, which pushes it forward.
 
 The cause of these differences is clearest in the lower right panel, where the ASV moves ahead in $\gF$ and the RIS set still covers most of the disk. The light region ends short of the RIS set because $\gR$ is reached only through $\gN$ and the next lock, and the dark region shrinks to the rear because the forward thrust persists until the lock ends. In the lower left panel, the two regions are the same because $\gR$ already slows the forward motion, so the lock costs nothing.
 
@@ -488,7 +488,7 @@ The cause of these differences is clearest in the lower right panel, where the A
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_sim_traj.pdf}
-\caption{Simulated trajectories with the keep in circle dashed. Each panel shows the first ten of the 60 runs, two with each profile. Dots and crosses mark starts and first exits.}
+\caption{Simulated trajectories with the keep in circle dashed. Each panel shows the ten of the 60 runs with the strongest wind. Dots and crosses mark starts and first exits.}
 \label{fig_sim_traj}
 \end{figure}
 
