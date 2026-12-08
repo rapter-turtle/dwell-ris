@@ -490,13 +490,6 @@ The cause of these differences is clearest in the lower right panel, where the A
 \dcris is simulated in closed loop to verify that it keeps the ASV inside the keep in circle. It is compared with \risnd without dwell constraints and the baselines \pid and \ciampc. \pid is the dynamic positioning PID controller of \cite[Sec.~12.2.10]{fossen2011}, whose gear shift requests pass through the dwell filter. \ciampc is the CIA based MPC of \cite{chenlazar2022}, which predicts with the identified model under the dwell and imposes the keep in circle as a state constraint. In \pid, the speed command is proportional to the position error along the heading, the gear follows a relay with hysteresis on the speed error, and a shift requested during a lock is discarded. \ciampc solves one nonlinear program per control period with IPOPT in CasADi~\cite{andersson2019casadi} over the control horizon followed by a hold of $D_g$ steps, with the gear relaxed to convex weights and the keep in circle softened by a slack. The relaxed weights are rounded by the branch and bound of pycombina~\cite{buerger2020pycombina} with the dwell as the minimum up time. Both baselines use the gains of Table~\ref{tab_gains} in the simulations and in the field experiments. Both baselines are also run in the field, while \risnd is only simulated.
 
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_sim_traj.pdf}
-\caption{Simulated trajectories with the keep in circle dashed. Each panel shows ten of the 60 runs, two with each profile.}
-\label{fig_sim_traj}
-\end{figure}
-
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.15}
 \caption{Gains of the Baseline Controllers}
@@ -542,6 +535,14 @@ Exits within a lock (\%) & 89 & 0 & 78 & n/a \\
 \end{table}
 
 
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_sim_traj.pdf}
+\caption{Simulated trajectories with the keep in circle dashed. Each panel shows ten of the 60 runs, two with each profile.}
+\label{fig_sim_traj}
+\vspace{-6mm}
+\end{figure}
 
 
 
