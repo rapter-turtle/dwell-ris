@@ -632,7 +632,7 @@ In the drone composite of a \dcris run in Fig.~\ref{fig_drone}, the GPS track st
 
 \section{Conclusion}\label{sec_conclusion}
 
-This article presented a dwell constrained RIS framework for safe weathervaning control of a sterndrive ASV whose thrust is restricted by a deadzone and a gear shift dwell. The safety value was defined by HJ reachability on the state augmented with the gear and its remaining lock time, and was learned by adversarial reinforcement learning with legality masking and a target unrolled over the dwell. In simulations, the framework kept the ASV inside the keep in circle in every run, whereas the RIS without the dwell left it mostly during a lock, which shows that the dwell must be considered in the safety value. In full scale field experiments, the safety policy trained in simulation ran onboard in real time without retraining and kept the ASV inside the circle, whereas the baseline controllers left it.
+This article presented a dwell constrained RIS framework for safe weathervaning control of an ASV with a diesel engine and a sterndrive, whose thrust is restricted by a deadzone and a gear shift dwell. HJ reachability was adopted to handle the nonlinear dynamics under disturbances, and the gear and its remaining lock time were augmented to the state to account for the dwell. Since grid based computation is impractical for the full maneuvering model with this state, the safety value was learned by adversarial reinforcement learning with legality masking and a target unrolled over the dwell. In simulations and full scale field experiments, the learned policy ran in real time and kept the ASV inside the keep in circle, whereas the baseline controllers left it.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
