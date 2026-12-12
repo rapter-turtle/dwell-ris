@@ -143,7 +143,7 @@ Once a gear is engaged, the engine runs at least at idle and the propeller deliv
 
 
 
-The \textcolor{red}{three-degree-of-freedom horizontal-plane} model of \cite{fossen2011} describes the ASV in the \textcolor{red}{body-fixed} and inertial frames of Fig.~\ref{fig_frames}. Following \cite{lee2024canal}, the model is formulated as
+The three degree of freedom horizontal plane model of \cite{fossen2011} describes the ASV in the \textcolor{red}{body-fixed} and inertial frames of Fig.~\ref{fig_frames}. Following \cite{lee2024canal}, the model is formulated as
 \begin{subequations}\label{eq_model}
 \begin{align}
 M\dot{\nu} + C(\nu)\nu + D(\nu)\nu &= f_c + w, \\
@@ -215,7 +215,7 @@ The task is encoded by the \textcolor{red}{keep-in} function $h(\xi) = R_{\mathr
 V_h^{*}(\xi) = \max_{\pi \in \Pi_{\calC}} \min_{\mu} \min_{k \ge 0} h(\xi_k),
 \label{eq_value}
 \end{equation}
-where $\xi_k$ is the state at step $k$ of the trajectory that starts from $\xi_0 = \xi$ and evolves by $\xi_{k+1} = \Phi(\xi_k, \pi(\xi_k), w_k)$, and $\mu$ ranges over nonanticipative disturbance strategies that select $w_k \in \calW$ \cite{bansal2017}. Therefore, $V_h^{*}(\xi)$ is the largest \textcolor{red}{worst-case} minimum of $h$ that a \textcolor{red}{dwell-constrained} admissible policy can guarantee from $\xi$, and its \textcolor{red}{zero-superlevel} set $\{\xi \mid V_h^{*}(\xi) \ge 0\}$ is the largest RIS under the dwell, from which the ASV can be kept inside the disk for all time.
+where $\xi_k$ is the state at step $k$ of the trajectory that starts from $\xi_0 = \xi$ and evolves by $\xi_{k+1} = \Phi(\xi_k, \pi(\xi_k), w_k)$, and $\mu$ ranges over nonanticipative disturbance strategies that select $w_k \in \calW$ \cite{bansal2017}. Therefore, $V_h^{*}(\xi)$ is the largest worst case minimum of $h$ that a \textcolor{red}{dwell-constrained} admissible policy can guarantee from $\xi$, and its \textcolor{red}{zero-superlevel} set $\{\xi \mid V_h^{*}(\xi) \ge 0\}$ is the largest RIS under the dwell, from which the ASV can be kept inside the disk for all time.
 
 By the dynamic programming principle \cite{li2023cdc}, $V_h^{*}$ satisfies the Bellman equation
 \begin{equation}
@@ -231,7 +231,7 @@ where the dwell enters only through the legal gear set $\calC_g(g, \tau_g)$ and 
 
 This section presents the learning of the \textcolor{red}{dwell-constrained} safety value and the onboard safety policy.
 
-The safety value is learned by an adversarial \textcolor{red}{actor-critic} scheme that follows \textcolor{red}{reachability-constrained} reinforcement learning \cite{yu2022} and its disturbed extension \cite{li2023cdc}. Neural network critics are regressed onto bootstrapped targets, while a protagonist maximizes and an adversary minimizes the critic.
+The safety value is learned by an adversarial \textcolor{red}{actor-critic} scheme that follows reachability constrained reinforcement learning \cite{yu2022} and its disturbed extension \cite{li2023cdc}. Neural network critics are regressed onto bootstrapped targets, while a protagonist maximizes and an adversary minimizes the critic.
 
 Instead of a \textcolor{red}{one-step} backup of \eqref{eq_bellman}, the critic target unrolls the simulator over $n \ge D_g$ steps, with \eqref{eq_legal} enforced at every step so that the gear follows the same lock and hold rules as the plant. With a \textcolor{red}{one-step} backup, the minimum of $h$ over a lock reaches the state where the lock begins only through the learned values at the intermediate locked states, so their approximation errors accumulate over the lock. An overestimate marks an unsafe locked state as safe, whereas an underestimate shrinks the RIS until it vanishes under a strong disturbance, as shown in Section~\ref{sec_train}. The unroll contains the entire lock that the first action can start, so $h$ over the lock is computed from the simulated states and the learned value is evaluated only at the end.
 
@@ -243,7 +243,7 @@ The value is computed by repeatedly applying an update of the form \eqref{eq_bel
 \end{aligned}
 \label{eq_onestep}
 \end{equation}
-and the \textcolor{red}{$n$-step} operator is its \textcolor{red}{$n$-fold} composition
+and the \textcolor{red}{$n$-step} operator is its $n$ fold composition
 \begin{equation}
 \calT_h^{n} U = \underbrace{\calT_h \circ \cdots \circ \calT_h}_{n\ \text{times}}\, U,
 \label{eq_nstep}
@@ -256,10 +256,10 @@ V_h = \calT_h V_h = \calT_h^{n} V_h = \lim_{k \to \infty} \calT_h^{k}\, U,
 where the convergence follows from Lemma~\ref{lem_aug}. The maximum over the steering rate command in \eqref{eq_bellman} and \eqref{eq_onestep} is assumed to be attained, which is standard for compact action sets and continuous dynamics \cite{akametalu2024minimum}.
 
 \begin{lemma}\label{lem_aug}
-Let $h$ be bounded and the maximum in \eqref{eq_onestep} be attained. Then $\calT_h$ is a monotone \textcolor{red}{$\gamma_h$-contraction} and $\calT_h^{n}$ is a monotone \textcolor{red}{$\gamma_h^{n}$-contraction} in the supremum norm, and both admit the same unique bounded fixed point $V_h$ with $V_h \le h$, and $V_h$ converges to $V_h^{*}$ as $\gamma_h$ approaches one \cite{fisac2019,li2023cdc}.
+Let $h$ be bounded and the maximum in \eqref{eq_onestep} be attained. Then $\calT_h$ is a monotone $\gamma_h$ contraction and $\calT_h^{n}$ is a monotone $\gamma_h^{n}$ contraction in the supremum norm, and both admit the same unique bounded fixed point $V_h$ with $V_h \le h$, and $V_h$ converges to $V_h^{*}$ as $\gamma_h$ approaches one \cite{fisac2019,li2023cdc}.
 \end{lemma}
 
-The proof follows the argument of \cite[Theorem~2]{li2023cdc} for the contraction and of \cite[Proposition~1]{fisac2019} and \cite[Proposition~1]{li2023cdc} for the limit, since the legal set $\calC(\xi)$ is nonempty and is the product of a finite gear set and a compact interval. Since $\calT_h^{n}$ applies $\calT_h$ $n$ times, it preserves the order of functions and shrinks the supremum distance between any two bounded functions by at least the factor $\gamma_h^{n}$, so it is a monotone \textcolor{red}{$\gamma_h^{n}$-contraction}. Because each application of $\calT_h$ leaves $V_h$ unchanged, $\calT_h^{n} V_h = V_h$, and the contraction leaves $V_h$ as the only fixed point of $\calT_h^{n}$. Therefore, the \textcolor{red}{$n$-step} operator has the same fixed point $V_h$ as the \textcolor{red}{one-step} operator, so unrolling over the dwell does not change the value to be learned. The target in \eqref{eq_target} evaluates this operator along the current protagonist, greedy legal gear, and adversary, which are trained toward the maximum and the minimum of \eqref{eq_onestep}. The fixed point of \eqref{eq_onestep} is learned as summarized in Algorithm~\ref{alg_ris}.
+The proof follows the argument of \cite[Theorem~2]{li2023cdc} for the contraction and of \cite[Proposition~1]{fisac2019} and \cite[Proposition~1]{li2023cdc} for the limit, since the legal set $\calC(\xi)$ is nonempty and is the product of a finite gear set and a compact interval. Since $\calT_h^{n}$ applies $\calT_h$ $n$ times, it preserves the order of functions and shrinks the supremum distance between any two bounded functions by at least the factor $\gamma_h^{n}$, so it is a monotone $\gamma_h^{n}$ contraction. Because each application of $\calT_h$ leaves $V_h$ unchanged, $\calT_h^{n} V_h = V_h$, and the contraction leaves $V_h$ as the only fixed point of $\calT_h^{n}$. Therefore, the \textcolor{red}{$n$-step} operator has the same fixed point $V_h$ as the \textcolor{red}{one-step} operator, so unrolling over the dwell does not change the value to be learned. The target in \eqref{eq_target} evaluates this operator along the current protagonist, greedy legal gear, and adversary, which are trained toward the maximum and the minimum of \eqref{eq_onestep}. The fixed point of \eqref{eq_onestep} is learned as summarized in Algorithm~\ref{alg_ris}.
 
 \subsubsection{Safety Critics}
 Two safety critics $Q_{h,1}(\xi, c, w)$ and $Q_{h,2}(\xi, c, w)$ with target copies $\bar{Q}_{h,1}$ and $\bar{Q}_{h,2}$ approximate the value of applying the control $c = (\dot{\delta}_c, g_c)$ and the disturbance $w$ at $\xi$, and their minimum is used wherever a critic value is needed, which counteracts the overestimation that the maximizing protagonist tends to exploit \cite{fujimoto2018td3}. The regression target is the backward fold of \eqref{eq_nstep} along a simulator unroll of $n \ge D_g$ steps from a sampled state $\xi_0$. The committed action is applied at the first step, the greedy legal gear \eqref{eq_gear} and the protagonist $\pi_h$ act at every later step, and the adversary $\mu$ acts at every step. Let $\bar V(\xi) = \max_{g_c \in \calC_g(g, \tau_g)} \min_i \bar{Q}_{h,i}(\xi, (\pi_h(\xi), g_c), \mu(\xi))$ denote the learned estimate of $V_h$ at $\xi$ given by the target copies. Starting from this estimate at the last unrolled state, the regression target $y$ of the critics at the sampled state and the committed action is computed by the backward recursion
@@ -318,7 +318,7 @@ The bound of the disturbance is raised through the scale $\kappa$ of Algorithm~\
 \end{algorithm}
 
 \subsubsection{Learned RIS}
-After training, the safety value is approximated by $\hat V_h(\xi) = q(\xi, (\pi_h(\xi), g^\star(\xi)))$, and its \textcolor{red}{zero-superlevel} set is $\hat{\calS} = \{\xi \mid \hat V_h(\xi) \ge 0\}$. As in other \textcolor{red}{learning-based} reachability methods, the approximation error of the networks is not bounded, the adversary may be weaker than the \textcolor{red}{worst-case} disturbance, and the discounted fixed point is optimistic relative to \eqref{eq_value} for $\gamma_h < 1$ \cite{akametalu2024minimum}. The learned RIS is therefore taken as $\hat{\calS}$ and is checked by the Monte Carlo audit of Section~\ref{sec_train}, which gives a hit rate of 99.9 percent.
+After training, the safety value is approximated by $\hat V_h(\xi) = q(\xi, (\pi_h(\xi), g^\star(\xi)))$, and its \textcolor{red}{zero-superlevel} set is $\hat{\calS} = \{\xi \mid \hat V_h(\xi) \ge 0\}$. As in other \textcolor{red}{learning-based} reachability methods, the approximation error of the networks is not bounded, the adversary may be weaker than the worst case disturbance, and the discounted fixed point is optimistic relative to \eqref{eq_value} for $\gamma_h < 1$ \cite{akametalu2024minimum}. The learned RIS is therefore taken as $\hat{\calS}$ and is checked by the Monte Carlo audit of Section~\ref{sec_train}, which gives a hit rate of 99.9 percent.
 
 \subsubsection{Onboard Safety Controller}
 
