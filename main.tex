@@ -318,7 +318,7 @@ The bound of the disturbance is raised through the scale $\kappa$ of Algorithm~\
 \end{algorithm}
 
 \subsubsection{Learned RIS}
-After training, the safety value is approximated by $\hat V_h(\xi) = q(\xi, (\pi_h(\xi), g^\star(\xi)))$, and its zero superlevel set is $\hat{\calS} = \{\xi \mid \hat V_h(\xi) \ge 0\}$. As in other learning based reachability methods, the approximation error of the networks is not bounded, the adversary may be weaker than the worst case disturbance, and the discounted fixed point is optimistic relative to \eqref{eq_value} for $\gamma_h < 1$ \cite{akametalu2024minimum}. The learned RIS is therefore taken as $\hat{\calS}$ and is checked by the Monte Carlo audit of Section~\ref{sec_train}, which gives a hit rate of \textcolor{red}{99.9} percent.
+After training, the safety value is approximated by $\hat V_h(\xi) = q(\xi, (\pi_h(\xi), g^\star(\xi)))$, and its zero superlevel set is $\hat{\calS} = \{\xi \mid \hat V_h(\xi) \ge 0\}$. As in other learning based reachability methods, the approximation error of the networks is not bounded, the adversary may be weaker than the worst case disturbance, and the discounted fixed point is optimistic relative to \eqref{eq_value} for $\gamma_h < 1$ \cite{akametalu2024minimum}. The learned RIS is therefore taken as $\hat{\calS}$ and is checked by the Monte Carlo audit of Section~\ref{sec_train}, which gives a hit rate of 99.9 percent.
 
 \subsubsection{Onboard Safety Controller}
 
@@ -434,21 +434,21 @@ Hidden layers of critics, policies & $3 \times 256$, $3 \times 128$ \\
 Learning rates of critics, $\pi_h$, $\mu$ & $5{\times}10^{-4}$, $1{\times}10^{-4}$, $1.5{\times}10^{-4}$ \\
 Soft update $\rho$, discount $\gamma_h$ & 0.005, 0.999 \\
 Final adversary, critic updates & 3000, 5000 per level \\
-Updates per level from 0.7 of $\calW$ & \textcolor{red}{64000} \\
+Updates per level from 0.7 of $\calW$ & 64000 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The unroll horizon $n$ of Table~\ref{tab_params} was selected beforehand by comparison with a one step target under the same schedule \textcolor{red}{with three seeds}. At low levels, both targets kept sets of similar size. In Fig.~\ref{fig_train}, the one step \textcolor{red}{sets} shrank and vanished at \textcolor{red}{intermediate levels} under a fixed bound, whereas the unrolled \textcolor{red}{sets} settled at every level and remained nonempty up to the full $\calW$ \textcolor{red}{for all seeds}. The unrolled target, which enables the safety value to be learned up to the full $\calW$, was therefore adopted for \dcris, and the dwell unaware \risnd was trained in the same way on the plant without the dwell as a reference. \textcolor{red}{Of the three seeds, the network with the median RIS area at the full $\calW$ is used as \dcris in the following audit and simulations.}
+The unroll horizon $n$ of Table~\ref{tab_params} was selected beforehand by comparison with a one step target under the same schedule with three seeds. At low levels, both targets kept sets of similar size. In Fig.~\ref{fig_train}, the one step sets shrank and vanished at intermediate levels under a fixed bound, whereas the unrolled sets settled at every level and remained nonempty up to the full $\calW$ for all seeds. The unrolled target, which enables the safety value to be learned up to the full $\calW$, was therefore adopted for \dcris, and the dwell unaware \risnd was trained in the same way on the plant without the dwell as a reference. Of the three seeds, the network with the median RIS area at the full $\calW$ is used as \dcris in the following audit and simulations.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_train.pdf}
-\caption{Share of the position slice at rest inside the RIS during training with the unrolled ($n = 16$) and one step ($n = 1$) targets \textcolor{red}{for three seeds}. Top numbers are disturbance levels as fractions of $\calW$, and shading marks the final phases.}
+\caption{Share of the position slice at rest inside the RIS during training with the unrolled ($n = 16$) and one step ($n = 1$) targets for three seeds. Top numbers are disturbance levels as fractions of $\calW$, and shading marks the final phases.}
 \label{fig_train}
 \end{figure}
 
-To audit the RIS, \textcolor{red}{1000} of its states were rolled out for 300 s, which matches the simulation runs and the field runs of \dcris, under the safety policy against the worst of the learned adversary, a disturbance that pushes the ASV radially outward at the bounds of $\calW$, and a random disturbance in $\calW$, and the realized minimum margin $\min_k h(\xi_k)$ was recorded. The set fraction is the share of the state space occupied by $\hat{\calS}$, estimated from states drawn uniformly around the setpoint. The hit rate and the false safety rate are the fractions of the rolled out states that stay inside and that leave the disk. As summarized in Table~\ref{tab_audit}, the RIS of \dcris includes \textcolor{red}{15.1} percent of the state space with a hit rate of \textcolor{red}{99.9} percent and a false safety rate of \textcolor{red}{0.1} percent. The set of \risnd was audited in the same way on the plant without the dwell.
+To audit the RIS, 1000 of its states were rolled out for 300 s, which matches the simulation runs and the field runs of \dcris, under the safety policy against the worst of the learned adversary, a disturbance that pushes the ASV radially outward at the bounds of $\calW$, and a random disturbance in $\calW$, and the realized minimum margin $\min_k h(\xi_k)$ was recorded. The set fraction is the share of the state space occupied by $\hat{\calS}$, estimated from states drawn uniformly around the setpoint. The hit rate and the false safety rate are the fractions of the rolled out states that stay inside and that leave the disk. As summarized in Table~\ref{tab_audit}, the RIS of \dcris includes 15.1 percent of the state space with a hit rate of 99.9 percent and a false safety rate of 0.1 percent. The set of \risnd was audited in the same way on the plant without the dwell.
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.15}
@@ -461,9 +461,9 @@ To audit the RIS, \textcolor{red}{1000} of its states were rolled out for 300 s,
 \toprule
 Metric & \risnd & \textbf{\dcris} \\
 \midrule
-Set fraction (\%) & 44.8$^{*}$ & \textcolor{red}{15.1} \\
-Hit rate (\%) & 100$^{*}$ & \textcolor{red}{99.9} \\
-False safety rate (\%) & 0.0$^{*}$ & \textcolor{red}{0.1} \\
+Set fraction (\%) & 44.8$^{*}$ & 15.1 \\
+Hit rate (\%) & 100$^{*}$ & 99.9 \\
+False safety rate (\%) & 0.0$^{*}$ & 0.1 \\
 \bottomrule
 \multicolumn{3}{l}{\footnotesize $^{*}$ Audited on a plant without the dwell.} \\
 \end{tabular}
@@ -476,7 +476,7 @@ False safety rate (\%) & 0.0$^{*}$ & \textcolor{red}{0.1} \\
 \label{fig_sim_set}
 \end{figure}
 
-The set of \risnd includes 44.8 percent of the state space against \textcolor{red}{15.1} percent for \dcris, because it treats a shift as immediate and thus includes states that need an immediate reversal. In Fig.~\ref{fig_sim_set}, its dashed curve encloses most of the disk in every panel, while the \dcris sets are smaller and narrower across the heading. These sets also depend on the dwell. The dark dwell locked set, taken just after a shift while the dwell holds the gear, lies inside the light set with the dwell released. A locked gear pushes the ASV in one direction only, so in the upper row the dark set lies ahead of the setpoint in $\gR$, which pushes the ASV backward, and behind it in $\gF$, which pushes it forward.
+The set of \risnd includes 44.8 percent of the state space against 15.1 percent for \dcris, because it treats a shift as immediate and thus includes states that need an immediate reversal. In Fig.~\ref{fig_sim_set}, its dashed curve encloses most of the disk in every panel, while the \dcris sets are smaller and narrower across the heading. These sets also depend on the dwell. The dark dwell locked set, taken just after a shift while the dwell holds the gear, lies inside the light set with the dwell released. A locked gear pushes the ASV in one direction only, so in the upper row the dark set lies ahead of the setpoint in $\gR$, which pushes the ASV backward, and behind it in $\gF$, which pushes it forward.
 
 The cause of these differences is clearest in the lower right panel, where the ASV moves ahead in $\gF$ and the RIS set still covers most of the disk. The light region ends short of the RIS set because $\gR$ is reached only through $\gN$ and the next lock, and the dark region shrinks to the rear because the forward thrust persists until the lock ends. In the lower left panel, the two regions are the same because $\gR$ already slows the forward motion, so the lock costs nothing.
 
