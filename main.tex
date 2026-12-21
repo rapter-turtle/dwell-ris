@@ -1,14 +1,5 @@
 \documentclass[lettersize,journal]{IEEEtran}
 
-% ------------------------------------------------------------
-% Dwell constrained robust invariant sets for safe weathervaning
-% control. Target journal IEEE/ASME T-Mech.
-% Draft of 2026-10-14. Builds without any figure file present.
-% Prose deliberately avoids colons, semicolons, hyphens and
-% dashes. Math, the \thanks block, bib entries and LaTeX
-% syntax are exempt.
-% ------------------------------------------------------------
-
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{bm}
 \usepackage{booktabs}
@@ -21,11 +12,6 @@
 \usepackage{url}
 \usepackage{xspace}
 
-% Placeholders. \pending renders red, \figph draws a boxed placeholder.
-\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
-\newcommand{\figph}[2]{\fbox{\parbox[c][#2][c]{0.94\linewidth}{\centering\footnotesize\textcolor{red}{#1}}}}
-
-% Theorem environments (author convention, bracketed names)
 \newtheorem{definition}{Definition}
 \newtheorem{assumption}{Assumption}
 \newtheorem{lemma}{Lemma}
@@ -34,10 +20,7 @@
 \newtheorem{remark}{Remark}
 \renewcommand{\qedsymbol}{$\blacksquare$}
 
-% Author biography with photo, \biography{file in figures/}{name}{text}
-\newcommand{\biography}[3]{\IfFileExists{figures/#1}%
-{\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/#1}}]{#2}#3\end{IEEEbiography}}%
-{\begin{IEEEbiographynophoto}{#2}#3\end{IEEEbiographynophoto}}}
+\newcommand{\biography}[3]{\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{#1}}]{#2}#3\end{IEEEbiography}}
 
 \newcommand{\calA}{\mathcal{A}}
 \newcommand{\calC}{\mathcal{C}}
@@ -49,7 +32,6 @@
 \newcommand{\gN}{\mathrm{N}}
 \newcommand{\gF}{\mathrm{F}}
 
-% Method names (the hyphen in CIA-MPC is allowed here, preamble only)
 \newcommand{\pid}{PID\xspace}
 \newcommand{\ciampc}{CIA-MPC\xspace}
 \newcommand{\risnd}{RIS\xspace}
@@ -59,12 +41,9 @@
 
 \title{Safe Weathervaning of a Sterndrive Autonomous Surface Vessel Under Gear Shift Dwell}
 
-\author{Kiyong~Park and Jinwhan~Kim,~\IEEEmembership{Member,~IEEE}%
-\thanks{Manuscript received XXXX; revised XXXX. (Corresponding author: Jinwhan Kim.)}%
-\thanks{The authors are with the Department of Mechanical Engineering, Korea Advanced Institute of Science and Technology (KAIST), Daejeon 34141, Republic of Korea (e-mail: qkrrldyd777@gmail.com; jinwhan@kaist.ac.kr).}}
+\author{Kiyong~Park and Jinwhan~Kim,~\IEEEmembership{Member,~IEEE}\thanks{Manuscript received XXXX; revised XXXX. (Corresponding author: Jinwhan Kim.)}\thanks{The authors are with the Department of Mechanical Engineering, Korea Advanced Institute of Science and Technology (KAIST), Daejeon 34141, Republic of Korea (e-mail: qkrrldyd777@gmail.com; jinwhan@kaist.ac.kr).}}
 
-\markboth{IEEE/ASME Transactions on Mechatronics}%
-{Park and Kim, Safe Weathervaning of a Sterndrive Autonomous Surface Vessel Under Gear Shift Dwell}
+\markboth{IEEE/ASME Transactions on Mechatronics}{Park and Kim, Safe Weathervaning of a Sterndrive Autonomous Surface Vessel Under Gear Shift Dwell}
 
 \maketitle
 
@@ -78,7 +57,7 @@ Autonomous surface vessels, dwell time, robust invariant sets, safe reinforcemen
 
 \begin{figure*}[!t]
 \centering
-\IfFileExists{figures/fig_framework.pdf}{\includegraphics[width=\textwidth]{figures/fig_framework.pdf}}{\figph{Fig. 1 placeholder. Overall framework.}{5cm}}
+\includegraphics[width=\textwidth]{fig1.pdf}
 \caption{Overall framework of the proposed dwell-constrained safe weathervaning control with offline training and online deployment.}
 \label{fig_framework}
 \vspace{-5mm}
@@ -112,25 +91,21 @@ The remainder of this article is organized as follows. Section~\ref{sec_system} 
 This section describes the gear shift dwell and the thrust deadzone of the sterndrive, together with the vehicle dynamics model and the disturbance set.
 \subsection{Gear Shift Dwell and Thrust Deadzone}\label{sec_dwell}
 
-
-
 The dwell filter in the actuation chain enforces a minimum interval between consecutive shift commands. This interval is the dwell, and it cannot be shortened by the controller. With the control period $\Delta t$, the dwell corresponds to $D_g$ control steps. A shift request issued during the dwell is discarded by the filter, and the current gear is held. Therefore, the controller must account for the time at which a shift becomes available, as illustrated in Fig.~\ref{fig_gear}.
 
 Once a gear is engaged, the engine runs at least at idle and the propeller delivers a minimum thrust. Therefore, thrust magnitudes between zero in neutral and this minimum cannot be produced, which forms a deadzone around zero thrust. In this study, the engine speed is held at idle, although it could be raised. At idle, an engaged gear already moves the ASV at up to about 1.5~m/s, which is sufficient for weathervaning within the keep-in circle.
 
-
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_gear.pdf}
+\includegraphics[width=\linewidth]{fig2.pdf}
 \vspace{-8mm}
 \caption{Gear shift restrictions of the sterndrive with the thrust deadzone (left) and the lock of $D_g$ steps after each shift (right).}
 \label{fig_gear}
 \end{figure}
 
-
 \begin{figure}[!t]
 \centering
-\IfFileExists{figures/fig_frames.pdf}{\includegraphics[width=0.6\linewidth]{figures/fig_frames.pdf}}{\figph{Coordinate frames and sterndrive geometry.}{4cm}}
+\includegraphics[width=0.6\linewidth]{fig3.pdf}
 \vspace{-4mm}
 \caption{Coordinate frames and sterndrive geometry of the ASV with the keep-in disk of radius $R_{\mathrm{k}}$.}
 \label{fig_frames}
@@ -138,10 +113,7 @@ Once a gear is engaged, the engine runs at least at idle and the propeller deliv
 \vspace{-6mm}
 \end{figure}
 
-
 \subsection{Vehicle Dynamics Modeling}\label{sec_model}
-
-
 
 The three degree of freedom horizontal plane model of \cite{fossen2011} describes the ASV in the body-fixed and inertial frames of Fig.~\ref{fig_frames}. Following \cite{lee2024canal}, the model is formulated as
 \begin{subequations}\label{eq_model}
@@ -206,7 +178,6 @@ The legal action set is given by
 \label{eq_legal}
 \end{equation}
 where $\calN(g)$ is the set of $g$ and its adjacent levels in the order $(\gR, \gN, \gF)$, such as $\calN(\gR) = \{\gR, \gN\}$. Since the gear actuator cannot reverse directly, a reversal between forward and reverse passes through neutral, while the steering channel has no dwell constraint. The timer resets to $D_g - 1$ whenever the gear switches to a new level and otherwise counts down toward zero, where it stays while the gear is held. Hence, after the dwell, the gear can be held for any number of further steps and shifted at any later step. Since holding the current gear is always legal, $\calC(\xi)$ is nonempty. Let $\Phi$ denote the augmented transition over one control period, $\xi' = \Phi(\xi, c, w)$, which integrates \eqref{eq_model} under the steering limits \eqref{eq_steer} and the legal gear and updates the timer. A policy $\pi \colon \Xi \to \calA_\delta \times \{\gR, \gN, \gF\}$ is dwell-constrained admissible if $\pi(\xi) \in \calC(\xi)$ for every $\xi \in \Xi$, and the set of such policies is denoted by $\Pi_{\calC}$.
-
 
 \subsection{Augmented Safety Game}\label{sec_game}
 
@@ -285,10 +256,9 @@ J_\pi = \mathbb{E}_{\xi}\Bigl[ q\bigl(\xi, (\pi_h(\xi), g^\star(\xi))\bigr) \Big
 \end{equation}
 and the adversary minimizes $\min_i Q_{h,i}$ at the action $(\pi_h(\xi), g^\star(\xi))$.
 
-% Fig. 4 is defined here so that the double column float lands at the top of the page where Section V begins
 \begin{figure*}[!t]
 \centering
-\IfFileExists{figures/fig_vessel.pdf}{\includegraphics[width=\textwidth]{figures/fig_vessel.pdf}}{\figph{Fig. 2 placeholder. Vessel with sensors and control hardware.}{5cm}}
+\includegraphics[width=\textwidth]{fig4.pdf}
 \vspace{-8mm}
 \caption{Experimental ASV and its hardware with (a) the ASV and its sensors and (b) the control hardware from the control PC to the engine and the sterndrive.}
 \label{fig_vessel}
@@ -364,24 +334,13 @@ AHRS & \makecell[l]{MicroStrain 3DM-GX5\\0.02~mg accelerometer resolution\\0.003
 
 \subsection{System Identification}\label{sec_si_results}
 
-% ---- Identification NLP removed from Section II (2026-10-14), kept here for later use ----
-% The unknown parameters of \eqref{eq_complete} are identified from maneuvering data recorded on the vessel by posing the nonlinear programming problem of \cite{lee2024canal},
-% \begin{subequations}\label{eq_si}
-% \begin{align}
-% P^{\ast} &= \arg\min_{P} \sum_{i=0}^{N} (\bm{x}_i - \bar{\bm{x}}_i)^\top W (\bm{x}_i - \bar{\bm{x}}_i) \\
-% \text{s.t.}\quad \bm{x}_{i+1} &= f_d(\bm{x}_i, \bar{\bm{u}}_i, P), \\
-% \bm{x}_0 &= \bm{x}_{\mathrm{init}},
-% \end{align}
-% \end{subequations}
-% where $N$ is the number of data samples, $W$ is the state weight matrix, $\bar{\bm{x}}$ and $\bar{\bm{u}}$ are the state and control input of the experimental data, respectively, $f_d$ is the discretization of \eqref{eq_complete} over the sampling time of the dataset, and $\bm{x}_{\mathrm{init}}$ is the initial state. The identification data, the sequential procedure, and the resulting parameter values are reported in Section~\ref{sec_si_results}.
-% ---- end of kept block ----
 To identify the parameters of \eqref{eq_model} to \eqref{eq_force}, about 30 min of zigzag, circling and random maneuvers were recorded on the ASV in calm conditions. Runs that include both forward and reverse gear were used. The parameters in Table~\ref{tab_si} were estimated by least-squares regression of the measured accelerations onto the terms of \eqref{eq_model} to \eqref{eq_force}, separately for each axis.
 
 With the identified model, about 30 min of additional runs were recorded under winds of up to 3.1~m/s and a tidal current of 0.1 to 0.25~m/s. The disturbance was then obtained in reverse as the force and moment $w$ that \eqref{eq_model} requires to reproduce the measured motion of these runs within the velocity range of weathervaning. Its distribution is shown in Fig.~\ref{fig_si}. The bounds of the disturbance set $\calW$ were set to enclose the residual. Since the forward and reverse thrust coefficients were identified independently together with the hydrodynamic coefficients, the surge residual is biased to one side, so the bounds of $\calW$ are not symmetric in surge.
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_si_residual.pdf}
+\includegraphics[width=\linewidth]{fig5.pdf}
 \caption{Distribution of the disturbance residual in surge, sway, and yaw within the bounds of $\calW$.}
 \label{fig_si}
 \end{figure}
@@ -443,7 +402,7 @@ The unroll horizon $n$ of Table~\ref{tab_params} was selected beforehand by comp
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_train.pdf}
+\includegraphics[width=\linewidth]{fig6.pdf}
 \caption{Share of the position slice at rest inside the RIS during training with the unrolled ($n = 16$) and one-step ($n = 1$) targets for three seeds. Top numbers are disturbance levels as fractions of $\calW$, and shading marks the final phases.}
 \label{fig_train}
 \end{figure}
@@ -471,7 +430,7 @@ False safety rate (\%) & 0.0$^{*}$ & 0.1 \\
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_sim_set.pdf}
+\includegraphics[width=\linewidth]{fig7.pdf}
 \caption{Slices of the learned RIS of \dcris and \risnd over the position error $(\tilde{x}, \tilde{y})$ with the heading along $\tilde{x}$, zero steering angle, and zero yaw rate. The locked set is taken just after a shift.}
 \label{fig_sim_set}
 \end{figure}
@@ -480,15 +439,9 @@ The set of \risnd includes 44.8 percent of the state space against 15.1 percent 
 
 The cause of these differences is clearest in the lower-right panel, where the ASV moves ahead in $\gF$ and the RIS set still covers most of the disk. The light region ends short of the RIS set because $\gR$ is reached only through $\gN$ and the next lock, and the dark region shrinks to the rear because the forward thrust persists until the lock ends. In the lower-left panel, the two regions are the same because $\gR$ already slows the forward motion, so the lock costs nothing.
 
-
-
-
-
-
 \subsection{Simulation Results}\label{sec_sim}
 
 \dcris is simulated in closed loop to verify that it keeps the ASV inside the keep-in circle. It is compared with \risnd without dwell constraints and the baselines \pid and \ciampc. \pid is the dynamic positioning PID controller of \cite[Sec.~12.2.10]{fossen2011}, whose gear shift requests pass through the dwell filter. \ciampc is the CIA-based MPC of \cite{chenlazar2022}, which predicts with the identified model under the dwell and imposes the keep-in circle as a state constraint. In \pid, the speed command is proportional to the position error along the heading, the gear follows a relay with hysteresis on the speed error, and a shift requested during a lock is discarded. \ciampc solves one nonlinear program per control period with IPOPT in CasADi~\cite{andersson2019casadi} over the control horizon followed by a hold of $D_g$ steps, with the gear relaxed to convex weights and the keep-in circle softened by a slack. The relaxed weights are rounded by the branch-and-bound of pycombina~\cite{buerger2020pycombina} with the dwell as the minimum up time. Both baselines use the gains of Table~\ref{tab_gains} in the simulations and in the field experiments. Both baselines are also run in the field, while \risnd is only simulated.
-
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.15}
@@ -511,9 +464,6 @@ Heading limit & 40$^\circ$ & Slack weight & 10 \\
 \end{tabular}
 \end{table}
 
-
-
-
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.15}
 \caption{Closed-Loop Simulation Results}
@@ -534,70 +484,55 @@ Exits within a lock (\%) & 89 & 0 & 78 & n/a \\
 \end{tabular}
 \end{table}
 
-
-
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_sim_traj.pdf}
+\includegraphics[width=\linewidth]{fig8.pdf}
 \caption{Simulated trajectories with the keep-in circle dashed. Each panel shows ten of the 60 runs, two with each profile.}
 \label{fig_sim_traj}
 \vspace{-6mm}
 \end{figure}
 
-
-
-
 Each run lasts 300 s under wind and current loads modeled after \cite[Ch.~8]{fossen2011}, with a mean wind speed of 3.0~m/s and the wind load of \cite[Sec.~8.1]{fossen2011}. Five wind profiles are used, a steady wind, Ornstein-Uhlenbeck gusts, stronger and faster gusts, and a gradual and an abrupt turn of direction. The current is constant and irrotational in the inertial frame and enters through the velocity relative to the water in the hydrodynamic terms \cite[Sec.~8.3]{fossen2011}. It flows with the wind at 0.2 m/s, and the sum of the wind and current loads is kept within $\calW$. Each controller is run 60 times, twelve times with each profile, with the wind directions spread over the circle. Every run starts at rest within the disk of radius 3 m with random heading, neutral gear, and released timer, and all controllers share the same starts and disturbances.
-
-
-
 
 As summarized in Fig.~\ref{fig_sim_traj} and Table~\ref{tab_sim}, \dcris kept the ASV inside the disk in every run, whether the wind was steady, gusting, or turning, with the smallest RMS and maximum distance. This is because its policy is trained only against the bounds of $\calW$ without a model of the wind or current, and the loads of every profile lie in $\calW$. \risnd left the disk in most runs, mostly within a lock, because the shifts it requests during a lock are discarded by the dwell filter and the ASV keeps the previous gear, and some runs diverged. \pid models neither the dwell, the deadzone, nor the keep-in circle, so it cannot settle at the setpoint and engaged $\gR$ only after the distance had grown. Its exits thus occurred ahead of the setpoint after the lock had ended, and several runs left the disk repeatedly. \ciampc achieved an RMS distance close to that of \dcris and left the disk in fewer runs than \pid, with shorter single excursions that occurred mostly within a lock. It predicts with the nominal model without the disturbance and handles the dwell only by rounding a relaxed solution, so it cannot guarantee the keep-in constraint.
 
-
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.9\linewidth]{figures/fig_site_drone.pdf}
+\includegraphics[width=0.9\linewidth]{fig9.pdf}
 \caption{Experimental site off Jeongok Port with an inset drone view of the ASV under \dcris and the keep-in circle to scale.}
 \label{fig_site}
 \vspace{-5mm}
 \end{figure}
 
-
 \subsection{Experimental Results}\label{sec_exp}
 
 To validate \dcris under real sea conditions against \pid and \ciampc, the experiments were conducted off Jeongok Port, Hwaseong, Republic of Korea, in the sea area shown in Fig.~\ref{fig_site}. All trials were run on a single day, and the controllers were alternated within one and a half hours under a mean wind speed of 2.0 to 3.2~m/s from the south to southeast, measured onboard, and a tidal current of 0.1 to 0.25~m/s. At engagement, each controller captured the current position of the ASV as the setpoint, and the keep-in radius was set to $R_{\mathrm{k}} = 4$~m for all controllers. Each controller is evaluated over three designated runs, which last 5~min each. \dcris ran the safety policy of Section~\ref{sec_method} with the networks trained in simulation without any field retraining, and the heading was left free for all controllers. Videos of the field runs with their gear and steering, including a \dcris run of over 15~min, are available online.\footnote{\urlstyle{rm}\url{https://kyong3005.github.io/Dwell-Weathervaning/}}
-
 
 Over all designated runs in Fig.~\ref{fig_field_runs} and Table~\ref{tab_field}, \dcris never left the circle and achieved the smallest RMS and maximum distance. Unlike \pid and \ciampc, which use the gains of Table~\ref{tab_gains}, \dcris has no gains to tune, since its policy is determined in training by the identified model and the bounds of $\calW$. \ciampc imposes $R_{\mathrm{k}}$ as a state constraint, so its RMS distance was similar, but it slightly exceeded $R_{\mathrm{k}}$ from time to time, since it predicts without the disturbance and handles the dwell only by rounding, as in simulation. \pid accounts for neither the dwell nor $R_{\mathrm{k}}$, so it kept returning toward the setpoint but repeatedly left the circle and went the farthest. Since its control law does not bound the distance, its maximum is determined by the disturbance.
 
 In calculation time, \pid, the simplest control law, was the fastest, and \dcris remained well below the control period of 0.5~s, ensuring real-time operation. \ciampc took far longer than both, because the nonlinear program and the rounding are solved at every step. Its time varied from step to step with the effort of the optimization, so its maximum far exceeded its mean.
 
-
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_field_runs.pdf}
+\includegraphics[width=\linewidth]{fig10.pdf}
 \caption{Distance to the setpoint in each designated run. Bars with ticks, lines, and diamonds mark the quartiles with the median, the 5 to 95 percentiles, and the maximum, with $R_{\mathrm{k}}$ dashed. Runs 1 and 2 of every controller were under a mean wind speed of 2.9 to 3.2~m/s and Run 3 under 2.0 to 2.3~m/s.}
 \label{fig_field_runs}
 \end{figure}
 
 \begin{figure*}[!t]
 \centering
-\IfFileExists{figures/fig_field_compare.pdf}{\includegraphics[width=\textwidth]{figures/fig_field_compare.pdf}}{\figph{Fig. 8 placeholder. Field comparison of the three controllers.}{4cm}}
+\includegraphics[width=\textwidth]{fig11.pdf}
 \caption{Field comparison of the three controllers over 300~s of one designated run each, with (a) to (c) trajectories with the mean wind direction of the three runs as an arrow, (d) distance to the setpoint, (e) safety value of \dcris, and (f) gear.}
 \label{fig_field_compare}
 \end{figure*}
 
-
-
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_drone_composite.pdf}
+\includegraphics[width=\linewidth]{fig12.pdf}
 \caption{Drone composite of a \dcris run from an earlier field session with the hull at three instants and the GPS track, with the free drift after disengagement in red.}
 \label{fig_drone}
 \vspace{-5mm}
 \end{figure}
-
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.35}
@@ -624,8 +559,6 @@ All statistics are time weighted over the designated runs, with $R_{\mathrm{k}} 
 \vspace{-5mm}
 \end{table}
 
-
-
 A representative run of each controller is compared in Fig.~\ref{fig_field_compare}, with the position error in an inertial frame aligned with its mean heading. Since the side area of the AURA is larger toward the bow, the wind turned the bow downwind, so the ASV lay with the stern into the wind and was pushed ahead, elongating the trajectories along the heading. In Fig.~\ref{fig_field_compare}(a) to (d), \pid moved back and forth through the setpoint and left the circle ahead of it in every cycle, \ciampc crossed $R_{\mathrm{k}}$ only briefly, and \dcris stayed well inside throughout. The safety value of \dcris stayed positive throughout in Fig.~\ref{fig_field_compare}(e), so the state remained in the RIS. This shows that the learned set is valid on the ASV and that the safety policy kept selecting actions that preserve $\hat V_h > 0$. In Fig.~\ref{fig_field_compare}(f), the gear of \pid followed a fixed cycle through $\gR$, $\gN$, $\gF$, and $\gN$, as a simple feedback of the position error. \ciampc and \dcris instead shifted at irregular times according to the state to remain within the constraint and the RIS, respectively.
 
 In the drone composite of a \dcris run in Fig.~\ref{fig_drone}, the GPS track stayed inside the circle while the controller was engaged, and once it was disengaged after 300~s, the ASV drifted in the direction of the disturbance. These results confirm that the safety policy trained in simulation can be applied directly to the ASV without any tuning, and that it can keep the ASV inside the circle.
@@ -637,8 +570,8 @@ This article presented a dwell-constrained RIS framework for safe weathervaning 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
-\biography{kiyong_park.png}{Kiyong Park}{received the B.S. degree in mechanical engineering from the Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea, in 2022. He is currently pursuing the integrated M.S. and Ph.D. degree in mechanical engineering with KAIST, Daejeon, South Korea. His research interests include model predictive control, disturbance observers, and control of autonomous surface vessels.}
+\biography{author_park.jpg}{Kiyong Park}{received the B.S. degree in mechanical engineering from the Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea, in 2022. He is currently pursuing the integrated M.S. and Ph.D. degree in mechanical engineering with KAIST, Daejeon, South Korea. His research interests include model predictive control, disturbance observers, and control of autonomous surface vessels.}
 
-\biography{jinwhan_kim.png}{Jinwhan Kim}{received his B.S. and M.S. degrees in Naval Architecture and Ocean Engineering from Seoul National University and the Ph.D. degree in Aeronautics and Astronautics from Stanford University. He is currently a professor of Mechanical Engineering at Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea.}
+\biography{author_kim.jpg}{Jinwhan Kim}{received his B.S. and M.S. degrees in Naval Architecture and Ocean Engineering from Seoul National University and the Ph.D. degree in Aeronautics and Astronautics from Stanford University. He is currently a professor of Mechanical Engineering at Korea Advanced Institute of Science and Technology (KAIST), Daejeon, South Korea.}
 
 \end{document}

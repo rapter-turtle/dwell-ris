@@ -1,0 +1,262 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@rmstyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand\BIBentrySTDinterwordspacing{\spaceskip=0pt\relax}
+\providecommand\BIBentryALTinterwordstretchfactor{4}
+\providecommand\BIBentryALTinterwordspacing{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand\BIBforeignlanguage[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+
+\bibitem{shi2017}
+Y.~Shi, C.~Shen, H.~Fang, and H.~Li, ``Advanced control in marine mechatronic
+  systems: A survey,'' \emph{IEEE/ASME Transactions on Mechatronics}, vol.~22,
+  no.~3, pp. 1121--1131, 2017.
+
+\bibitem{lee2024canal}
+C.~Lee, D.~Chung, J.~Kim, and J.~Kim, ``Nonlinear model predictive control with
+  obstacle avoidance constraints for autonomous navigation in a canal
+  environment,'' \emph{IEEE/ASME Transactions on Mechatronics}, vol.~29, no.~3,
+  pp. 1985--1996, 2024.
+
+\bibitem{qu2022positioning}
+Y.~Qu and L.~Cai, ``Nonlinear positioning control for underactuated unmanned
+  surface vehicles in the presence of environmental disturbances,''
+  \emph{IEEE/ASME Transactions on Mechatronics}, vol.~27, no.~6, pp.
+  5381--5391, 2022.
+
+\bibitem{smith2010cinaps}
+R.~N. Smith, J.~Das, H.~Heidarsson, A.~M. Pereira, F.~Arrichiello, I.~Cetinic,
+  L.~Darjany, M.-E. Garneau, M.~D. Howard, C.~Oberg, M.~Ragan, E.~Seubert,
+  E.~C. Smith, B.~A. Stauffer, A.~Schnetzer, G.~Toro-Farmer, D.~A. Caron, B.~H.
+  Jones, and G.~S. Sukhatme, ``{USC CINAPS} builds bridges: Observing and
+  monitoring the {Southern California Bight},'' \emph{IEEE Robotics \&
+  Automation Magazine}, vol.~17, no.~1, pp. 20--30, 2010.
+
+\bibitem{dunbabin2017ghg}
+M.~Dunbabin and A.~Grinham, ``Quantifying spatiotemporal greenhouse gas
+  emissions using autonomous surface vehicles,'' \emph{Journal of Field
+  Robotics}, vol.~34, no.~1, pp. 151--169, 2017.
+
+\bibitem{su2026fixedtime}
+Y.~Su, F.~Teng, T.~Li, and C.~L.~P. Chen, ``Fixed-time optimal trajectory
+  tracking control for an electric unmanned surface vehicle via reinforcement
+  learning,'' \emph{IEEE/ASME Transactions on Mechatronics}, vol.~31, no.~2,
+  pp. 1276--1287, 2026.
+
+\bibitem{gonzalezgarcia2026adaptive}
+A.~Gonzalez-Garcia and H.~Casta{\~n}eda, ``Adaptive unmanned surface vehicle
+  control under perturbations with a tunable settling time,'' \emph{IEEE/ASME
+  Transactions on Mechatronics}, 2026, early access, doi: 10.1109/\allowbreak
+  TMECH.2026.3722096.
+
+\bibitem{park2026handposition}
+K.~Park, C.~Lee, J.~Kim, and J.~Kim, ``Hand position-based {L1}-model
+  predictive control for robust trajectory tracking of underactuated surface
+  vehicles,'' \emph{Ocean Engineering}, vol. 368, p. 128113, 2026.
+
+\bibitem{fossen2001wopc}
+T.~I. Fossen and J.~P. Strand, ``Nonlinear passive weather optimal positioning
+  control ({WOPC}) system for ships and rigs: Experimental results,''
+  \emph{Automatica}, vol.~37, no.~5, pp. 701--715, 2001.
+
+\bibitem{kim2017coordinated}
+Y.-S. Kim, H.~Lee, and J.~Kim, ``Coordinated weathervaning control of two
+  surface vessels in a tandem configuration,'' \emph{Ocean Engineering}, vol.
+  130, pp. 142--155, 2017.
+
+\bibitem{pereira2008stationkeeping}
+A.~Pereira, J.~Das, and G.~S. Sukhatme, ``An experimental study of station
+  keeping on an underactuated {ASV},'' in \emph{Proc. IEEE/RSJ International
+  Conference on Intelligent Robots and Systems}, 2008, pp. 3164--3171.
+
+\bibitem{wang2022areakeeping}
+S.~Wang, Y.~Tuo, and D.~Wang, ``Weather optimal area-keeping control for
+  underactuated autonomous surface vehicle with input time-delay,''
+  \emph{International Journal of Naval Architecture and Ocean Engineering},
+  vol.~14, p. 100456, 2022.
+
+\bibitem{zhuang2021highspeed}
+J.~Zhuang, L.~Zhang, B.~Wang, Y.~Su, H.~Sun, Y.~Liu, and R.~Bucknall,
+  ``Navigating high-speed unmanned surface vehicles: System approach and
+  validations,'' \emph{Journal of Field Robotics}, vol.~38, no.~4, pp.
+  619--652, 2021.
+
+\bibitem{chiche2021rescue}
+A.~Chiche, C.~Andruetto, C.~Lagergren, G.~Lindbergh, I.~Stenius, and
+  L.~Peretti, ``Feasibility and impact of a {S}wedish fuel cell-powered rescue
+  boat,'' \emph{Ocean Engineering}, vol. 234, p. 109259, 2021.
+
+\bibitem{han2020aragon}
+J.~Han, Y.~Cho, J.~Kim, J.~Kim, N.-s. Son, and S.~Y. Kim, ``Autonomous
+  collision detection and avoidance for {ARAGON} {USV}: Development and field
+  tests,'' \emph{Journal of Field Robotics}, vol.~37, no.~6, pp. 987--1002,
+  2020.
+
+\bibitem{chen2022engaging}
+H.~Chen, R.-P. Zhou, J.-S. Lei, H.-Y. Jiang, and J.~Ye, ``Theoretical and
+  experimental study of the torque impact and shaft response during the rapid
+  engaging process of a gas turbine,'' \emph{Shock and Vibration}, vol. 2022,
+  p. 7555053, 2022.
+
+\bibitem{choi2024crashastern}
+H.~Choi and J.-U. Lee, ``An experimental investigation of ship propulsion
+  system fatigue damage during crash astern maneuver,'' \emph{Ocean
+  Engineering}, vol. 309, p. 118530, 2024.
+
+\bibitem{sun2024dwell}
+M.~Sun, L.~Guo, Y.~Wang, and H.~Chen, ``Mixed-integer optimal control for
+  switching powertrain system with dwell-time constraints,'' \emph{IEEE
+  Transactions on Control Systems Technology}, vol.~32, no.~3, pp. 1082--1089,
+  2024.
+
+\bibitem{mercruiser2017manual}
+\BIBentryALTinterwordspacing
+\emph{Operation and Maintenance Manual, {MerCruiser} 4.5{L} and 6.2{L} {MPI}
+  Sterndrive}, Mercury Marine, Fond du Lac, WI, USA, May 2017, {P}ubl.
+  90-8M0128973. [Online]. Available:
+  \url{http://download.brunswick-marine.com/filereader/file/pdf/4/enen/mercruiser/2017/sterndrive/8m0128973.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{yanmar2025jh}
+\emph{Operation Manual, Marine Engine {JH} Series}, {YANMAR} Marine
+  International B.V., Almere, The Netherlands, Sept. 2025, {D}oc. 0AJHC-EN001F,
+  16th ed.
+
+\bibitem{zf2014clearcommand}
+\emph{{MM9000} {ClearCommand} User Manual, Installation, Operation and
+  Troubleshooting}, {ZF} Marine, Nov. 2014, {R}ev. C.8, Doc. EN 3340.758.003a.
+
+\bibitem{bemporad1999mld}
+A.~Bemporad and M.~Morari, ``Control of systems integrating logic, dynamics,
+  and constraints,'' \emph{Automatica}, vol.~35, no.~3, pp. 407--427, 1999.
+
+\bibitem{mcallister2022advances}
+R.~D. McAllister and J.~B. Rawlings, ``Advances in mixed-integer model
+  predictive control,'' in \emph{Proc. American Control Conference (ACC)},
+  Atlanta, GA, USA, 2022, pp. 364--369.
+
+\bibitem{zhang2016}
+L.~Zhang, S.~Zhuang, and R.~D. Braatz, ``Switched model predictive control of
+  switched linear systems: Feasibility, stability and robustness,''
+  \emph{Automatica}, vol.~67, pp. 8--21, 2016.
+
+\bibitem{vicente2019}
+B.~A. Hernandez~Vicente and P.~A. Trodden, ``Switching tube-based {MPC}:
+  Characterization of minimum dwell-time for feasible and robustly stable
+  switching,'' \emph{IEEE Transactions on Automatic Control}, vol.~64, no.~10,
+  pp. 4345--4352, 2019.
+
+\bibitem{dehghan2012}
+M.~Dehghan and C.-J. Ong, ``Characterization and computation of disturbance
+  invariant sets for constrained switched linear systems with dwell time
+  restriction,'' \emph{Automatica}, vol.~48, no.~9, pp. 2175--2181, 2012.
+
+\bibitem{buerger2019switched}
+A.~B{\"u}rger, C.~Zeile, A.~Altmann-Dieses, S.~Sager, and M.~Diehl, ``Design,
+  implementation and simulation of an {MPC} algorithm for switched nonlinear
+  systems under combinatorial constraints,'' \emph{Journal of Process Control},
+  vol.~81, pp. 15--30, 2019.
+
+\bibitem{zeile2021dwell}
+C.~Zeile, N.~Robuschi, and S.~Sager, ``Mixed-integer optimal control under
+  minimum dwell time constraints,'' \emph{Mathematical Programming}, vol. 188,
+  no.~2, pp. 653--694, 2021.
+
+\bibitem{chenlazar2022}
+Y.~Chen and M.~Lazar, ``An efficient {MPC} algorithm for switched systems with
+  minimum dwell time constraints,'' \emph{Automatica}, vol. 143, p. 110453,
+  2022.
+
+\bibitem{breeden2023impulsive}
+J.~Breeden and D.~Panagou, ``Safety-critical control for systems with impulsive
+  actuators and dwell time constraints,'' \emph{IEEE Control Systems Letters},
+  vol.~7, pp. 2119--2124, 2023.
+
+\bibitem{breeden2024sporadic}
+J.~Breeden, L.~Zaccarian, and D.~Panagou, ``Robust safety-critical control for
+  systems with sporadic measurements and dwell time constraints,'' \emph{IEEE
+  Control Systems Letters}, vol.~8, pp. 1415--1420, 2024.
+
+\bibitem{bansal2017}
+S.~Bansal, M.~Chen, S.~Herbert, and C.~J. Tomlin, ``{Hamilton-Jacobi}
+  reachability: A brief overview and recent advances,'' in \emph{Proc. 56th
+  IEEE Conference on Decision and Control (CDC)}, 2017, pp. 2242--2253.
+
+\bibitem{borquez2026hybrid}
+J.~Borquez, S.~Peng, and S.~Bansal, ``{Hamilton--Jacobi} reachability for
+  hybrid systems: Unified goal-driven control with safety guarantees,''
+  \emph{The International Journal of Robotics Research}, 2026, early access,
+  doi: 10.1177/\allowbreak 02783649261477777.
+
+\bibitem{bansal2021deepreach}
+S.~Bansal and C.~J. Tomlin, ``{DeepReach}: A deep learning approach to
+  high-dimensional reachability,'' in \emph{Proc. IEEE International Conference
+  on Robotics and Automation (ICRA)}, 2021, pp. 1817--1824.
+
+\bibitem{fisac2019}
+J.~F. Fisac, N.~F. Lugovoy, V.~Rubies-Royo, S.~Ghosh, and C.~J. Tomlin,
+  ``Bridging {Hamilton-Jacobi} safety analysis and reinforcement learning,'' in
+  \emph{Proc. IEEE International Conference on Robotics and Automation (ICRA)},
+  2019, pp. 8550--8556.
+
+\bibitem{hsu2023isaacs}
+K.-C. Hsu, D.~P. Nguyen, and J.~F. Fisac, ``{ISAACS}: Iterative soft
+  adversarial actor-critic for safety,'' in \emph{Proc. 5th Annual Learning for
+  Dynamics and Control Conference (L4DC)}, ser. Proceedings of Machine Learning
+  Research, vol. 211, 2023, pp. 90--103.
+
+\bibitem{fossen2011}
+T.~I. Fossen, \emph{Handbook of Marine Craft Hydrodynamics and Motion
+  Control}.\hskip 1em plus 0.5em minus 0.4em\relax Chichester, UK: John Wiley
+  and Sons, 2011.
+
+\bibitem{yasukawa2015mmg}
+H.~Yasukawa and Y.~Yoshimura, ``Introduction of {MMG} standard method for ship
+  maneuvering predictions,'' \emph{Journal of Marine Science and Technology},
+  vol.~20, no.~1, pp. 37--52, 2015.
+
+\bibitem{li2023cdc}
+Z.~Li, C.~Hu, S.~E. Li, J.~Cheng, and Y.~Wang, ``Robust safe reinforcement
+  learning under adversarial disturbances,'' in \emph{Proc. 62nd IEEE
+  Conference on Decision and Control (CDC)}, Singapore, 2023, pp. 334--341.
+
+\bibitem{yu2022}
+D.~Yu, H.~Ma, S.~E. Li, and J.~Chen, ``Reachability constrained reinforcement
+  learning,'' in \emph{Proc. International Conference on Machine Learning
+  (ICML)}, ser. PMLR, vol. 162, 2022, pp. 25\,636--25\,655.
+
+\bibitem{akametalu2024minimum}
+A.~K. Akametalu, S.~Ghosh, J.~F. Fisac, V.~Rubies-Royo, and C.~J. Tomlin, ``A
+  minimum discounted reward {Hamilton--Jacobi} formulation for computing
+  reachable sets,'' \emph{IEEE Transactions on Automatic Control}, vol.~69,
+  no.~2, pp. 1097--1103, 2024.
+
+\bibitem{fujimoto2018td3}
+S.~Fujimoto, H.~van Hoof, and D.~Meger, ``Addressing function approximation
+  error in actor-critic methods,'' in \emph{Proc. International Conference on
+  Machine Learning (ICML)}, ser. PMLR, vol.~80, 2018, pp. 1587--1596.
+
+\bibitem{andersson2019casadi}
+J.~A.~E. Andersson, J.~Gillis, G.~Horn, J.~B. Rawlings, and M.~Diehl,
+  ``{CasADi}: A software framework for nonlinear optimization and optimal
+  control,'' \emph{Mathematical Programming Computation}, vol.~11, no.~1, pp.
+  1--36, 2019.
+
+\bibitem{buerger2020pycombina}
+A.~B{\"u}rger, C.~Zeile, M.~Hahn, A.~Altmann-Dieses, S.~Sager, and M.~Diehl,
+  ``pycombina: An open-source tool for solving combinatorial approximation
+  problems arising in mixed-integer optimal control,''
+  \emph{IFAC-PapersOnLine}, vol.~53, no.~2, pp. 6502--6508, 2020.
+
+\end{thebibliography}
