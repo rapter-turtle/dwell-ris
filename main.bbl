@@ -57,8 +57,8 @@ Y.~Su, F.~Teng, T.~Li, and C.~L.~P. Chen, ``Fixed-time optimal trajectory
 \bibitem{gonzalezgarcia2026adaptive}
 A.~Gonzalez-Garcia and H.~Casta{\~n}eda, ``Adaptive unmanned surface vehicle
   control under perturbations with a tunable settling time,'' \emph{IEEE/ASME
-  Transactions on Mechatronics}, 2026, early access, doi: 10.1109/\allowbreak
-  TMECH.2026.3722096.
+  Transactions on Mechatronics}, Sep.~9, 2026, early access, doi:
+  10.1109/\allowbreak TMECH.2026.3722096.
 
 \bibitem{park2026handposition}
 K.~Park, C.~Lee, J.~Kim, and J.~Kim, ``Hand position-based {L1}-model
@@ -194,10 +194,10 @@ S.~Bansal, M.~Chen, S.~Herbert, and C.~J. Tomlin, ``{Hamilton-Jacobi}
   IEEE Conference on Decision and Control (CDC)}, 2017, pp. 2242--2253.
 
 \bibitem{borquez2026hybrid}
-J.~Borquez, S.~Peng, and S.~Bansal, ``{Hamilton--Jacobi} reachability for
-  hybrid systems: Unified goal-driven control with safety guarantees,''
-  \emph{The International Journal of Robotics Research}, 2026, early access,
-  doi: 10.1177/\allowbreak 02783649261477777.
+J.~Borquez, S.~Peng, and S.~Bansal, ``{Hamilton-Jacobi} reachability for hybrid
+  systems: Unified goal-driven control with safety guarantees,'' \emph{The
+  International Journal of Robotics Research}, Sep.~8, 2026, early access, doi:
+  10.1177/\allowbreak 02783649261477777.
 
 \bibitem{bansal2021deepreach}
 S.~Bansal and C.~J. Tomlin, ``{DeepReach}: A deep learning approach to
